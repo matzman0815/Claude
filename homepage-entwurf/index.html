@@ -80,7 +80,7 @@ body { margin: 0; background: #ffffff; }
 .q45 a { color: var(--q45-rot); }
 /* Fokusring: Gold hat auf Weiß nur 2,4:1, daher Rot auf hellem Grund (12,9:1), Gold auf dunklem (≥ 5,3:1) */
 .q45 a:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 3px; }
-.q45 .q45-hero a:focus-visible, .q45 .q45-band-rot a:focus-visible, .q45 .q45-anfrage a:focus-visible,
+.q45 .q45-hero a:focus-visible, .q45 .q45-anfrage a:focus-visible,
 .q45 .q45-topbar a:focus-visible, .q45 .q45-fuss a:focus-visible { outline-color: var(--q45-gold); }
 
 /* ---------- Divi-Grundgerüst: Sektion → Zeile → Spalte ---------- */
@@ -155,10 +155,6 @@ body { margin: 0; background: #ffffff; }
 
 /* ---------- Bänder ---------- */
 .q45 .q45-band-hell { background: var(--q45-hell); }
-.q45 .q45-band-rot { background: var(--q45-rot); }
-.q45 .q45-band-rot h2, .q45 .q45-band-rot .et_pb_text { color: var(--q45-weiss); }
-.q45 .q45-band-rot .q45-eyebrow p { color: var(--q45-gold); }
-.q45 .q45-band-rot .q45-rahmen .et_pb_image_wrap { border-color: rgba(255,255,255,.55); }
 
 /* ---------- Räume ---------- */
 .q45 .q45-raeume .et_pb_row { align-items: stretch; }
@@ -191,6 +187,8 @@ body { margin: 0; background: #ffffff; }
 .q45 .et_pb_blurb_container { display: flex; flex-direction: column; gap: 10px; text-align: left; }
 .q45 .et_pb_blurb .et_pb_module_header { font-size: 1.6rem; padding: 14px 0 0; border-top: 5px double var(--q45-gold); }
 .q45 .et_pb_blurb_description { max-width: 46ch; }
+.q45 .q45-kompakt .et_pb_module_header { font-size: 1.3rem; padding-top: 10px; border-top-width: 3px; }
+.q45 .q45-kompakt .et_pb_blurb_container { gap: 4px; }
 .q45 .q45-kontakt { padding-block: clamp(40px, 6vw, 72px); }
 .q45 .q45-kontakt .et_pb_row { align-items: flex-start; }
 .q45 .q45-kontakt .et_pb_blurb .et_pb_module_header { font-family: var(--q45-font-text); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--q45-rot); }
@@ -282,7 +280,7 @@ body { margin: 0; background: #ffffff; }
      SEKTION 2 · ANLÄSSE
      Divi: Sektion (regulär), Hintergrund weiß
      Zeile: 2 Spalten (1_2 + 1_2)
-     Spalte 1: Bild · Spalte 2: Überschrift (H2) · Text · Button
+     Spalte 1: Bild · Spalte 2: Überschrift (H2) · Text · 2 × Blurb (ohne Icon, Titel H3, Klasse q45-kompakt) · Button
      ============================================================ -->
 <div class="et_pb_section et_section_regular" id="anlaesse">
   <div class="et_pb_row">
@@ -292,6 +290,8 @@ body { margin: 0; background: #ffffff; }
     <div class="et_pb_column et_pb_column_1_2 et-last-child">
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Für jeden Anlass die richtige Bühne</h2></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Ob festlicher Empfang, produktives Treffen oder rauschende Ballnacht: Im Queens 45 BC finden Sie Räume für Veranstaltungen nach Ihren Vorstellungen.</p></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Catering aus eigener Küche</h3><div class="et_pb_blurb_description"><p>Ob festliches Menü oder lockeres Buffet: Sie entscheiden selbst, womit Ihre Gäste verwöhnt werden.</p></div></div></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Technik für jeden Anlass</h3><div class="et_pb_blurb_description"><p>Fest installierte Licht- und Tontechnik unterstützt Feiern und Konzerte; hochwertige Tagungstechnik schafft den passenden Rahmen für Seminare.</p></div></div></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#raeume">Räume ansehen</a></div>
     </div>
   </div>
@@ -373,34 +373,12 @@ body { margin: 0; background: #ffffff; }
 </div>
 
 <!-- ============================================================
-     SEKTION 5 · AUSSTATTUNG
+     SEKTION 5 · GESCHICHTE
      Divi: Sektion (regulär), Hintergrund hell (#f7f1f0)
-     Zeile A: 1 Spalte (4_4) – Überschrift (H2)
-     Zeile B: 2 Spalten (1_2 + 1_2), je Spalte: Blurb (ohne Icon, Titel H3)
-     ============================================================ -->
-<div class="et_pb_section et_section_regular q45-band-hell q45-blurbs" id="ausstattung">
-  <div class="et_pb_row">
-    <div class="et_pb_column et_pb_column_4_4 et-last-child">
-      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Frei planen, bestens ausgestattet feiern</h2></div></div>
-    </div>
-  </div>
-  <div class="et_pb_row">
-    <div class="et_pb_column et_pb_column_1_2">
-      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Catering aus eigener Küche</h3><div class="et_pb_blurb_description"><p>Ob festliches Menü oder lockeres Buffet: Sie entscheiden selbst, womit Ihre Gäste verwöhnt werden.</p></div></div></div></div>
-    </div>
-    <div class="et_pb_column et_pb_column_1_2 et-last-child">
-      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Technik für jeden Anlass</h3><div class="et_pb_blurb_description"><p>Fest installierte Licht- und Tontechnik unterstützt Feiern und Konzerte; hochwertige Tagungstechnik schafft den passenden Rahmen für Seminare.</p></div></div></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     SEKTION 6 · GESCHICHTE
-     Divi: Sektion (regulär), Hintergrund Primärfarbe (#680909), Text hell
      Zeile: 2 Spalten (1_2 + 1_2)
      Spalte 1: Bild · Spalte 2: Text (Dachzeile) · Überschrift (H2) · Text
      ============================================================ -->
-<div class="et_pb_section et_section_regular q45-band-rot" id="geschichte">
+<div class="et_pb_section et_section_regular q45-band-hell" id="geschichte">
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_1_2">
       <div class="et_pb_module et_pb_image q45-rahmen q45-quer"><span class="et_pb_image_wrap"><img src="bilder/grosser-saal-dinner.webp" width="1000" height="667" loading="lazy" alt="Bei Kerzenlicht gedeckte Tische mit roten Stühlen im Großen Saal des Queens 45 BC"></span></div>
@@ -414,7 +392,7 @@ body { margin: 0; background: #ffffff; }
 </div>
 
 <!-- ============================================================
-     SEKTION 7 · ANFRAGE (Call to Action)
+     SEKTION 6 · ANFRAGE (Call to Action)
      Divi: Sektion (regulär), Hintergrundbild „Großer Saal Dinner“ + rote Überlagerung (Parallax optional)
      Zeile: 1 Spalte (4_4), Spalte mit Doppelrahmen
      Module: Überschrift (H2) · Text · Button
@@ -430,7 +408,7 @@ body { margin: 0; background: #ffffff; }
 </div>
 
 <!-- ============================================================
-     SEKTION 8 · KONTAKT
+     SEKTION 7 · KONTAKT
      Divi: Sektion (regulär), Hintergrund weiß
      Zeile: 3 Spalten (1_3 + 1_3 + 1_3), je Spalte ein Blurb (ohne Icon, Titel H3)
      ============================================================ -->

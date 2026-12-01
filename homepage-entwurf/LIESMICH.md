@@ -7,7 +7,7 @@ Entwurf einer neuen Startseite für queens45.de auf Basis des Divi-Themes. Texte
 | Datei | Zweck |
 |---|---|
 | `index.html` | Eigenständige Vorschau zum Öffnen im Browser, mit Kopf, Fuß, SEO-Tags und JSON-LD. Bilder aus `bilder/`. |
-| `divi-code-modul.html` | Nur der Seiteninhalt (8 Sektionen) plus `<style>`, zum Einfügen in ein Divi-Code-Modul. Bilder verweisen auf die bestehende Mediathek (`https://queens45.de/wp-content/uploads/2026/10/…`). |
+| `divi-code-modul.html` | Nur der Seiteninhalt (7 Sektionen) plus `<style>`, zum Einfügen in ein Divi-Code-Modul. Bilder verweisen auf die bestehende Mediathek (`https://queens45.de/wp-content/uploads/2026/10/…`). |
 | `bilder/` | Verkleinerte WebP-Fassungen der Fotos (50–150 KB statt 110–550 KB) und das Logo. |
 
 Es gibt **keine Divi-Import-Datei (JSON)**. Das Exportformat von Divi 5 ließ sich nicht an echten Daten prüfen, deshalb wurde keine erzeugt.
@@ -29,15 +29,14 @@ Das HTML folgt der Divi-Struktur Sektion → Zeile → Spalte → Modul und nutz
 | Nr. | Sektion | Spalten | Module |
 |---|---|---|---|
 | 1 | Hero | 4_4 | Text, Überschrift (H1), Text, Button |
-| 2 | Anlässe | 1_2 + 1_2 | Bild / Überschrift, Text, Button |
+| 2 | Anlässe | 1_2 + 1_2 | Bild / Überschrift, Text, 2 × Blurb (Catering, Technik), Button |
 | 3 | Hochzeit | 1_2 + 1_2 | Überschrift, Text, Button / Bild |
 | 4 | Räume | 4_4, dann 1_3 × 3, dann 4_4 | Überschrift / je Bild, Überschrift (H3), Text, Button / Text mit Tabelle |
-| 5 | Ausstattung | 4_4, dann 1_2 + 1_2 | Überschrift / je Blurb |
-| 6 | Geschichte | 1_2 + 1_2 | Bild / Text, Überschrift, Text |
-| 7 | Anfrage | 4_4 | Überschrift, Text, Button |
-| 8 | Kontakt | 1_3 × 3 | je Blurb |
+| 5 | Geschichte | 1_2 + 1_2 | Bild / Text, Überschrift, Text |
+| 6 | Anfrage | 4_4 | Überschrift, Text, Button |
+| 7 | Kontakt | 1_3 × 3 | je Blurb |
 
-Das CSS aus dem `<style>`-Block gehört dann nach Divi → Theme-Optionen → Benutzerdefiniertes CSS. Alle Regeln beginnen mit `.q45`; diese Klasse der Seite oder den Sektionen als CSS-Klasse geben (Erweitert → CSS-ID & Klassen). Die eigenen Klassen (`q45-hero`, `q45-rahmen`, `q45-raum` …) an den jeweiligen Modulen eintragen.
+Das CSS aus dem `<style>`-Block gehört dann nach Divi → Theme-Optionen → Benutzerdefiniertes CSS. Alle Regeln beginnen mit `.q45`; diese Klasse der Seite oder den Sektionen als CSS-Klasse geben (Erweitert → CSS-ID & Klassen). Die eigenen Klassen (`q45-hero`, `q45-rahmen`, `q45-raum`, `q45-kompakt` …) an den jeweiligen Modulen eintragen.
 
 ## Farben und Schriften
 
@@ -74,6 +73,8 @@ Geprüft mit dem Skill `apple-design` (nur die plattformneutralen Grundlagen: Ba
 - **Navigation:** Größere Klickfläche der Menüpunkte.
 - **Buttons:** Kein Umweg mehr über den Anfrage-Bereich; Beschriftungen sagen, wohin der Klick führt. Die zwei Buttons unter „Ausstattung“ sind entfallen, weil die Anfrage-Sektion direkt folgt.
 - **Dachzeilen:** Nur noch im Hero und bei „Seit Mai 2000“. Die übrigen wiederholten nur die Überschrift.
+- **Rot nur für die Anfrage:** Die Geschichte-Sektion hat jetzt den hellen Grund. Vorher folgten zwei rote Flächen aufeinander, und der Anfrage-Bereich hob sich nicht ab.
+- **Ausstattung zusammengelegt:** Catering und Technik stehen als zwei kompakte Blurbs in der Sektion „Anlässe“. Die eigene Sektion entfällt; die Seite hat jetzt 7 Sektionen, Hell und Weiß wechseln sich ab.
 
 ## Vor dem Livegang prüfen
 
