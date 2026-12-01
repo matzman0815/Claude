@@ -78,7 +78,10 @@ body { margin: 0; background: #ffffff; }
 .q45 p { margin: 0 0 1em; padding: 0; }
 .q45 p:last-child { margin-bottom: 0; }
 .q45 a { color: var(--q45-rot); }
-.q45 a:focus-visible { outline: 3px solid var(--q45-gold); outline-offset: 3px; }
+/* Fokusring: Gold hat auf Weiß nur 2,4:1, daher Rot auf hellem Grund (12,9:1), Gold auf dunklem (≥ 5,3:1) */
+.q45 a:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 3px; }
+.q45 .q45-hero a:focus-visible, .q45 .q45-band-rot a:focus-visible, .q45 .q45-anfrage a:focus-visible,
+.q45 .q45-topbar a:focus-visible, .q45 .q45-fuss a:focus-visible { outline-color: var(--q45-gold); }
 
 /* ---------- Divi-Grundgerüst: Sektion → Zeile → Spalte ---------- */
 .q45 .et_pb_section { position: relative; margin: 0; padding: clamp(56px, 8vw, 104px) 0; background: var(--q45-weiss); }
@@ -218,7 +221,7 @@ body { margin: 0; background: #ffffff; }
 .q45 .q45-kopf .q45-innen { padding-block: 14px; }
 .q45 .q45-logo img { width: 190px; }
 .q45 .q45-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; }
-.q45 .q45-nav a { color: var(--q45-text); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+.q45 .q45-nav a { color: var(--q45-text); text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block; padding: 10px 0; border-bottom: 2px solid transparent; }
 .q45 .q45-nav a:hover, .q45 .q45-nav a[aria-current="page"] { border-bottom-color: var(--q45-gold); color: var(--q45-rot); }
 .q45 .q45-nav .et_pb_button { color: var(--q45-weiss); border-bottom: 0; padding: 10px 20px; }
 .q45 .q45-nav .et_pb_button:hover { color: var(--q45-gold); padding: 10px 20px; }
@@ -228,6 +231,12 @@ body { margin: 0; background: #ffffff; }
 .q45 .q45-fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
 
 @media (max-width: 640px) {
+  .q45 .q45-tabelle table { min-width: 0; }
+  .q45 .q45-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .q45 .q45-tabelle tbody tr { display: block; padding: 14px 0; border-bottom: 2px solid var(--q45-rot); }
+  .q45 .q45-tabelle tbody th { display: block; border: 0; padding: 0 0 6px; font-family: var(--q45-font-titel); font-size: 1.35rem; }
+  .q45 .q45-tabelle td { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; text-align: right; }
+  .q45 .q45-tabelle td::before { content: attr(data-label); text-align: left; color: var(--q45-text-leise); }
   .q45 { font-size: 16px; }
   .q45 .q45-kopf .q45-innen { justify-content: center; }
   .q45 .q45-nav ul { justify-content: center; }
@@ -273,7 +282,7 @@ body { margin: 0; background: #ffffff; }
      SEKTION 2 · ANLÄSSE
      Divi: Sektion (regulär), Hintergrund weiß
      Zeile: 2 Spalten (1_2 + 1_2)
-     Spalte 1: Bild · Spalte 2: Text (Dachzeile) · Überschrift (H2) · Text
+     Spalte 1: Bild · Spalte 2: Überschrift (H2) · Text · Button
      ============================================================ -->
 <div class="et_pb_section et_section_regular" id="anlaesse">
   <div class="et_pb_row">
@@ -281,7 +290,6 @@ body { margin: 0; background: #ffffff; }
       <div class="et_pb_module et_pb_image q45-rahmen q45-quer"><span class="et_pb_image_wrap"><img src="bilder/eingang.webp" width="1182" height="665" loading="lazy" alt="Beleuchteter Eingang des Queens 45 BC mit rotem Teppich in Berlin-Charlottenburg"></span></div>
     </div>
     <div class="et_pb_column et_pb_column_1_2 et-last-child">
-      <div class="et_pb_module et_pb_text q45-eyebrow"><div class="et_pb_text_inner"><p>Feiern, tagen, tanzen</p></div></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Für jeden Anlass die richtige Bühne</h2></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Ob festlicher Empfang, produktives Treffen oder rauschende Ballnacht: Im Queens 45 BC finden Sie Räume für Veranstaltungen nach Ihren Vorstellungen.</p></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#raeume">Räume ansehen</a></div>
@@ -293,12 +301,11 @@ body { margin: 0; background: #ffffff; }
      SEKTION 3 · HOCHZEIT
      Divi: Sektion (regulär), Hintergrund hell (#f7f1f0)
      Zeile: 2 Spalten (1_2 + 1_2)
-     Spalte 1: Text (Dachzeile) · Überschrift (H2) · Text · Button · Spalte 2: Bild (Hochformat)
+     Spalte 1: Überschrift (H2) · Text · Button · Spalte 2: Bild (Hochformat)
      ============================================================ -->
 <div class="et_pb_section et_section_regular q45-band-hell" id="hochzeit">
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_1_2">
-      <div class="et_pb_module et_pb_text q45-eyebrow"><div class="et_pb_text_inner"><p>Hochzeitslocation</p></div></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Eine Hochzeit mit Ballhaus-Flair</h2></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Im Großen Saal feiern Sie vor einer Bühne mit schweren roten Vorhängen. Riesige Kronleuchter hängen von der 9,60 Meter hohen Decke; je nach Bestuhlung finden hier bis zu 300 Gäste Platz.</p><p>Begrüßen Sie Ihre Gesellschaft in der rustikalen Destille und nutzen Sie den Grünen Salon als ruhige Lounge oder großzügigen Buffetbereich.</p></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=141">Hochzeitslocation entdecken</a></div>
@@ -312,14 +319,13 @@ body { margin: 0; background: #ffffff; }
 <!-- ============================================================
      SEKTION 4 · RÄUME
      Divi: Sektion (regulär), Hintergrund weiß
-     Zeile A: 1 Spalte (4_4) – Text (Dachzeile) · Überschrift (H2)
+     Zeile A: 1 Spalte (4_4) – Überschrift (H2)
      Zeile B: 3 Spalten (1_3 + 1_3 + 1_3), je Spalte: Bild · Überschrift (H3) · Text (Unterzeile) · Text · Button
      Zeile C: 1 Spalte (4_4) – Text-Modul mit Kapazitäts-Tabelle
      ============================================================ -->
 <div class="et_pb_section et_section_regular q45-raeume" id="raeume">
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_4_4 et-last-child">
-      <div class="et_pb_module et_pb_text q45-eyebrow"><div class="et_pb_text_inner"><p>Die Räume</p></div></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Vier Räume für Ihre Veranstaltung</h2></div></div>
     </div>
   </div>
@@ -329,14 +335,14 @@ body { margin: 0; background: #ffffff; }
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Großer Saal</h3></div></div>
       <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Ballhaus-Flair auf ca. 200 m²</p></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Bühne mit roten Vorhängen, Cocktailbar sowie Licht- und Tontechnik. Bis zu 300 Gäste beim Stehempfang.</p></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=141">Großen Saal entdecken</a></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=141">Hochzeit im Großen Saal</a></div>
     </div>
     <div class="et_pb_column et_pb_column_1_3 q45-raum">
       <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="bilder/champagner-bar.webp" width="1360" height="906" loading="lazy" alt="Lange Festtafel mit grünen Stühlen unter Kronleuchtern im Queens 45 BC"></span></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Champagner-Bar</h3></div></div>
       <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Art déco auf 140 m²</p></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Kronleuchter und Echtholztresen schaffen den Rahmen für Empfänge mit bis zu 100 Gästen.</p></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#anfrage">Champagner-Bar anfragen</a></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Champagner-Bar anfragen</a></div>
     </div>
     <div class="et_pb_column et_pb_column_1_3 et-last-child q45-raum">
       <!-- Platzhalter: Auf der Live-Seite fehlt hier ebenfalls ein Foto. Durch ein Bild-Modul ersetzen, sobald ein Foto von Grünem Salon oder Destille vorliegt. -->
@@ -344,7 +350,7 @@ body { margin: 0; background: #ffffff; }
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Grüner Salon &amp; Destille</h3></div></div>
       <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Zwei Räume mit eigenem Charakter</p></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Der Grüne Salon bietet auf ca. 70 m² Tageslicht, Parkett und Platz für bis zu 70 Gäste. Die rustikale Destille empfängt bis zu 100 Gäste an ihrem opulenten Tresen; eine Bildergalerie erinnert an die 20er und 30er Jahre.</p></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#anfrage">Weitere Räume anfragen</a></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Salon oder Destille anfragen</a></div>
     </div>
   </div>
   <div class="et_pb_row">
@@ -354,10 +360,10 @@ body { margin: 0; background: #ffffff; }
           <caption>Kapazitäten im Überblick</caption>
           <thead><tr><th scope="col">Raum</th><th scope="col">Stehempfang</th><th scope="col">Steh-Sitz-Kombination</th><th scope="col">Bankett, eckige Tische</th><th scope="col">Bankett, runde Tische</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Großer Saal</th><td>300</td><td>auf Anfrage</td><td>180</td><td>120</td></tr>
-            <tr><th scope="row">Champagner-Bar</th><td>100</td><td>80</td><td>40</td><td>40</td></tr>
-            <tr><th scope="row">Grüner Salon</th><td>70</td><td>60</td><td>55</td><td>48</td></tr>
-            <tr><th scope="row">Destille</th><td>100</td><td>80</td><td>55</td><td>nicht vorgesehen</td></tr>
+            <tr><th scope="row">Großer Saal</th><td data-label="Stehempfang">300</td><td data-label="Steh-Sitz-Kombination">auf Anfrage</td><td data-label="Bankett, eckige Tische">180</td><td data-label="Bankett, runde Tische">120</td></tr>
+            <tr><th scope="row">Champagner-Bar</th><td data-label="Stehempfang">100</td><td data-label="Steh-Sitz-Kombination">80</td><td data-label="Bankett, eckige Tische">40</td><td data-label="Bankett, runde Tische">40</td></tr>
+            <tr><th scope="row">Grüner Salon</th><td data-label="Stehempfang">70</td><td data-label="Steh-Sitz-Kombination">60</td><td data-label="Bankett, eckige Tische">55</td><td data-label="Bankett, runde Tische">48</td></tr>
+            <tr><th scope="row">Destille</th><td data-label="Stehempfang">100</td><td data-label="Steh-Sitz-Kombination">80</td><td data-label="Bankett, eckige Tische">55</td><td data-label="Bankett, runde Tische">nicht vorgesehen</td></tr>
           </tbody>
         </table>
         <p class="q45-hinweis">Alle Angaben in Personen. Die Gästezahl hängt von der gewählten Bestuhlung ab.</p>
@@ -369,24 +375,21 @@ body { margin: 0; background: #ffffff; }
 <!-- ============================================================
      SEKTION 5 · AUSSTATTUNG
      Divi: Sektion (regulär), Hintergrund hell (#f7f1f0)
-     Zeile A: 1 Spalte (4_4) – Text (Dachzeile) · Überschrift (H2)
-     Zeile B: 2 Spalten (1_2 + 1_2), je Spalte: Blurb (ohne Icon, Titel H3) · Button
+     Zeile A: 1 Spalte (4_4) – Überschrift (H2)
+     Zeile B: 2 Spalten (1_2 + 1_2), je Spalte: Blurb (ohne Icon, Titel H3)
      ============================================================ -->
 <div class="et_pb_section et_section_regular q45-band-hell q45-blurbs" id="ausstattung">
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_4_4 et-last-child">
-      <div class="et_pb_module et_pb_text q45-eyebrow"><div class="et_pb_text_inner"><p>Ausstattung</p></div></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Frei planen, bestens ausgestattet feiern</h2></div></div>
     </div>
   </div>
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_1_2">
       <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Catering aus eigener Küche</h3><div class="et_pb_blurb_description"><p>Ob festliches Menü oder lockeres Buffet: Sie entscheiden selbst, womit Ihre Gäste verwöhnt werden.</p></div></div></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#anfrage">Catering planen</a></div>
     </div>
     <div class="et_pb_column et_pb_column_1_2 et-last-child">
       <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Technik für jeden Anlass</h3><div class="et_pb_blurb_description"><p>Fest installierte Licht- und Tontechnik unterstützt Feiern und Konzerte; hochwertige Tagungstechnik schafft den passenden Rahmen für Seminare.</p></div></div></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="#anfrage">Technik anfragen</a></div>
     </div>
   </div>
 </div>

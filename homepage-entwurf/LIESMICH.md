@@ -29,10 +29,10 @@ Das HTML folgt der Divi-Struktur Sektion → Zeile → Spalte → Modul und nutz
 | Nr. | Sektion | Spalten | Module |
 |---|---|---|---|
 | 1 | Hero | 4_4 | Text, Überschrift (H1), Text, Button |
-| 2 | Anlässe | 1_2 + 1_2 | Bild / Text, Überschrift, Text, Button |
-| 3 | Hochzeit | 1_2 + 1_2 | Text, Überschrift, Text, Button / Bild |
+| 2 | Anlässe | 1_2 + 1_2 | Bild / Überschrift, Text, Button |
+| 3 | Hochzeit | 1_2 + 1_2 | Überschrift, Text, Button / Bild |
 | 4 | Räume | 4_4, dann 1_3 × 3, dann 4_4 | Überschrift / je Bild, Überschrift (H3), Text, Button / Text mit Tabelle |
-| 5 | Ausstattung | 4_4, dann 1_2 + 1_2 | Überschrift / je Blurb, Button |
+| 5 | Ausstattung | 4_4, dann 1_2 + 1_2 | Überschrift / je Blurb |
 | 6 | Geschichte | 1_2 + 1_2 | Bild / Text, Überschrift, Text |
 | 7 | Anfrage | 4_4 | Überschrift, Text, Button |
 | 8 | Kontakt | 1_3 × 3 | je Blurb |
@@ -65,11 +65,21 @@ Diese Angaben stehen nur in `index.html`, nicht im Code-Modul.
 - **Open Graph:** erzeugt das SEO-Plugin automatisch; dort nur das Vorschaubild wählen.
 - **JSON-LD (`EventVenue`):** entweder über das Schema-Modul des SEO-Plugins oder den `<script type="application/ld+json">`-Block aus `index.html` in Divi → Theme-Optionen → Integration → „Code in den `<head>` einfügen“ kopieren.
 
+## Design-Überarbeitung (Dezember 2026)
+
+Geprüft mit dem Skill `apple-design` (nur die plattformneutralen Grundlagen: Barrierefreiheit, Farbe, Typografie, Layout, Texte).
+
+- **Fokusring:** Gold auf Weiß hatte nur 2,4:1 (nötig 3:1). Jetzt Dunkelrot auf hellem Grund (12,9:1), Gold nur auf dunklem Grund (5,4:1 bis 8,0:1).
+- **Kapazitäts-Tabelle:** Auf dem Handy erscheint jeder Raum als Karte mit beschrifteten Werten statt einer 620 px breiten Tabelle zum Querscrollen.
+- **Navigation:** Größere Klickfläche der Menüpunkte.
+- **Buttons:** Kein Umweg mehr über den Anfrage-Bereich; Beschriftungen sagen, wohin der Klick führt. Die zwei Buttons unter „Ausstattung“ sind entfallen, weil die Anfrage-Sektion direkt folgt.
+- **Dachzeilen:** Nur noch im Hero und bei „Seit Mai 2000“. Die übrigen wiederholten nur die Überschrift.
+
 ## Vor dem Livegang prüfen
 
 - **Foto Champagner-Bar:** Das Bild mit den grünen Stühlen ist auf der Live-Seite der Champagner-Bar zugeordnet und wurde so übernommen. Es könnte den Grünen Salon zeigen. Bitte prüfen.
 - **Fotonachweis:** Dasselbe Bild trägt das Wasserzeichen eines Hochzeitsfotografen. Nutzungsrecht klären.
 - **Grüner Salon & Destille:** Kein Foto vorhanden, deshalb ein Platzhalter „Foto folgt“ (auf der Live-Seite fehlt es ebenfalls).
 - **Großer Saal, Steh-Sitz-Kombination:** Auf der Website steht keine Zahl, in der Tabelle steht „auf Anfrage“.
-- **Buttons:** Es gibt noch keine eigenen Raumseiten. „Großen Saal entdecken“ führt zur Hochzeitsseite, die übrigen Raum- und Ausstattungs-Buttons zum Anfrage-Bereich, die Anfrage-Buttons zur Kontaktseite.
+- **Buttons:** Es gibt noch keine eigenen Raumseiten. „Hochzeit im Großen Saal“ führt zur Hochzeitsseite, alle Anfrage-Buttons direkt zur Kontaktseite. Sobald es Raumseiten gibt, die Raum-Buttons dorthin umstellen.
 - **Links:** Sie zeigen auf die heutigen Adressen (`?page_id=141`, `?page_id=183`, `?page_id=128`). Nach der Umstellung der Permalinks anpassen.
