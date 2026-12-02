@@ -122,13 +122,18 @@
 .q45 .q45-raum > :not(.et_pb_image) { padding-inline: 10px; }
 .q45 .q45-raum .et_pb_button_module_wrapper { margin-top: auto; padding-top: 10px; }
 .q45 .q45-raum .q45-unterzeile p { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--q45-rot); margin: 0; }
-.q45 .q45-raum .et_pb_text:not(.q45-platzhalter) { font-size: 0.97rem; }
-.q45 .q45-platzhalter {
-  aspect-ratio: 3 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
-  background: var(--q45-rot); color: var(--q45-weiss); outline: 1px solid var(--q45-linie); outline-offset: -9px; padding: 24px;
-  font-family: var(--q45-font-titel); font-size: 1.5rem; line-height: 1.2;
-}
-.q45 .q45-platzhalter small { font-family: var(--q45-font-text); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--q45-gold); }
+.q45 .q45-raum .et_pb_text { font-size: 0.97rem; }
+/* Vier Raumkarten: 4 nebeneinander, darunter 2 × 2, auf dem Handy untereinander (nie 3 + 1) */
+.q45 .q45-raumreihe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+/* Divi setzt Spaltenbreiten (1_4 ≈ 20 %), Außenabstände und einen Clearfix an der Zeile; im Raster würde das die Karten stauchen bzw. eine leere Zelle erzeugen */
+.q45 .q45-raumreihe > .et_pb_column { width: auto !important; max-width: none !important; margin: 0 !important; float: none !important; }
+.q45 .q45-raumreihe::before, .q45 .q45-raumreihe::after { display: none !important; }
+.q45 .q45-raum h3 { font-size: 1.5rem; }
+/* Buttons in den schmalen Raumkarten: volle Kartenbreite, etwas kleiner, damit sie einzeilig bleiben */
+.q45 .q45-raumreihe .et_pb_button { display: block; text-align: center; font-size: 13px; letter-spacing: 0.02em; padding: 13px 12px; }
+.q45 .q45-raumreihe .et_pb_button:hover { padding: 13px 12px; }
+@media (max-width: 1159px) { .q45 .q45-raumreihe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .q45 .q45-raumreihe { grid-template-columns: 1fr; } }
 
 .q45 .q45-tabelle { width: 100%; overflow-x: auto; }
 .q45 .q45-tabelle .et_pb_text_inner { max-width: none; }
@@ -189,6 +194,7 @@
 .q45 .q45-fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
 
 @media (max-width: 640px) {
+  .q45 .et_pb_button, .q45 .et_pb_button:hover { letter-spacing: 0.01em; padding-left: 18px; padding-right: 18px; text-align: center; }
   .q45 .q45-tabelle table { min-width: 0; }
   .q45 .q45-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .q45 .q45-tabelle tbody tr { display: block; padding: 14px 0; border-bottom: 2px solid var(--q45-rot); }
@@ -266,7 +272,7 @@
      SEKTION 4 · RÄUME
      Divi: Sektion (regulär), Hintergrund weiß
      Zeile A: 1 Spalte (4_4) – Überschrift (H2)
-     Zeile B: 3 Spalten (1_3 + 1_3 + 1_3), je Spalte: Bild · Überschrift (H3) · Text (Unterzeile) · Text · Button
+     Zeile B (Klasse q45-raumreihe): 4 Spalten (1_4 × 4), je Spalte: Bild · Überschrift (H3) · Text (Unterzeile) · Text · Button
      Zeile C: 1 Spalte (4_4) – Text-Modul mit Kapazitäts-Tabelle
      ============================================================ -->
 <div class="et_pb_section et_section_regular q45-raeume" id="raeume">
@@ -275,28 +281,34 @@
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Vier Räume für Ihre Veranstaltung</h2></div></div>
     </div>
   </div>
-  <div class="et_pb_row">
-    <div class="et_pb_column et_pb_column_1_3 q45-raum">
+  <div class="et_pb_row q45-raumreihe">
+    <div class="et_pb_column et_pb_column_1_4 q45-raum">
       <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/10/DSaal-Rund.jpeg" width="1182" height="665" loading="lazy" alt="Großer Saal des Queens 45 BC mit Bühne, roten Vorhängen und gedeckten Banketttischen"></span></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Großer Saal</h3></div></div>
       <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Ballhaus-Flair auf ca. 200 m²</p></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Bühne mit roten Vorhängen, Cocktailbar sowie Licht- und Tontechnik. Bis zu 300 Gäste beim Stehempfang.</p></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=141">Hochzeit im Großen Saal</a></div>
     </div>
-    <div class="et_pb_column et_pb_column_1_3 q45-raum">
-      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/10/Bild-2.jpeg" width="1360" height="906" loading="lazy" alt="Lange Festtafel mit grünen Stühlen unter Kronleuchtern im Queens 45 BC"></span></div>
+    <div class="et_pb_column et_pb_column_1_4 q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Champagne-Bar-1024x683.jpg" width="1024" height="683" loading="lazy" alt="Champagner-Bar des Queens 45 BC mit Holztresen, beleuchteten Vitrinen, Kronleuchtern und Schachbrettboden"></span></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Champagner-Bar</h3></div></div>
       <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Art déco auf 140 m²</p></div></div>
       <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Kronleuchter und Echtholztresen schaffen den Rahmen für Empfänge mit bis zu 100 Gästen.</p></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Champagner-Bar anfragen</a></div>
     </div>
-    <div class="et_pb_column et_pb_column_1_3 et-last-child q45-raum">
-      <!-- Platzhalter: Auf der Live-Seite fehlt hier ebenfalls ein Foto. Durch ein Bild-Modul ersetzen, sobald ein Foto von Grünem Salon oder Destille vorliegt. -->
-      <div class="et_pb_module et_pb_text q45-platzhalter"><span>Grüner Salon &amp; Destille</span><small>Foto folgt</small></div>
-      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Grüner Salon &amp; Destille</h3></div></div>
-      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Zwei Räume mit eigenem Charakter</p></div></div>
-      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Der Grüne Salon bietet auf ca. 70 m² Tageslicht, Parkett und Platz für bis zu 70 Gäste. Die rustikale Destille empfängt bis zu 100 Gäste an ihrem opulenten Tresen; eine Bildergalerie erinnert an die 20er und 30er Jahre.</p></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Salon oder Destille anfragen</a></div>
+    <div class="et_pb_column et_pb_column_1_4 q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Gruenersalon1-1024x683.jpg" width="1024" height="683" loading="lazy" alt="Grüner Salon des Queens 45 BC mit festlich gedeckten runden Tischen, grünen Polsterstühlen und Kronleuchtern vor hohen Fenstern"></span></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Grüner Salon</h3></div></div>
+      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Lounge im Tageslicht auf ca. 70 m²</p></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Parkett und Platz für bis zu 70 Gäste: als ruhige Lounge oder großzügiger Buffetbereich.</p></div></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Grünen Salon anfragen</a></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_4 et-last-child q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Destille-Barbereich.jpg" width="1024" height="683" loading="lazy" alt="Holztresen der Destille im Queens 45 BC mit Barhockern und gerahmten historischen Bildern an den Wänden"></span></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Destille</h3></div></div>
+      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Rustikaler Empfang am Tresen</p></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Bis zu 100 Gäste am opulenten Tresen; eine Bildergalerie erinnert an die 20er und 30er Jahre.</p></div></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Destille anfragen</a></div>
     </div>
   </div>
   <div class="et_pb_row">
@@ -348,7 +360,7 @@
     <div class="et_pb_column et_pb_column_4_4 et-last-child">
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Ihre Veranstaltung im Queens 45 BC planen</h2></div></div>
       <div class="et_pb_module et_pb_text et_pb_text_align_center"><div class="et_pb_text_inner"><p>Verraten Sie uns Ihren Wunschtermin und Ihre Gästezahl. Wir beraten Sie persönlich zu den Möglichkeiten für Ihre Feier in Berlin-Charlottenburg.</p></div></div>
-      <div class="et_pb_module et_pb_button_module_wrapper et_pb_text_align_center"><a class="et_pb_button q45-btn-hell" href="https://queens45.de/?page_id=183">Jetzt Wunschtermin anfragen</a></div>
+      <div class="et_pb_module et_pb_button_module_wrapper et_pb_text_align_center"><a class="et_pb_button q45-btn-hell" href="https://queens45.de/?page_id=183">Wunschtermin anfragen</a></div>
     </div>
   </div>
 </div>
