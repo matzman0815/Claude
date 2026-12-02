@@ -138,7 +138,18 @@
 .q45 .q45-tabelle { width: 100%; overflow-x: auto; }
 .q45 .q45-tabelle .et_pb_text_inner { max-width: none; }
 .q45 .q45-tabelle table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; background: var(--q45-weiss); }
-.q45 .q45-tabelle caption { caption-side: top; text-align: left; font-family: var(--q45-font-titel); font-size: 1.6rem; font-weight: 600; padding-bottom: 12px; color: var(--q45-text); }
+.q45 .q45-tabelle caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* sichtbarer Titel ist das <summary> */
+.q45 .q45-kap > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 0 12px;
+  font-family: var(--q45-font-titel); font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--q45-text);
+}
+.q45 .q45-kap > summary::-webkit-details-marker { display: none; }
+.q45 .q45-kap > summary::after {
+  content: ""; flex: none; width: 11px; height: 11px; margin-right: 6px;
+  border-right: 2px solid var(--q45-rot); border-bottom: 2px solid var(--q45-rot); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease;
+}
+.q45 .q45-kap[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.q45 .q45-kap > summary:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 4px; }
 .q45 .q45-tabelle th, .q45 .q45-tabelle td { padding: 12px 14px; text-align: right; border: 0; border-bottom: 1px solid var(--q45-linie); }
 .q45 .q45-tabelle th:first-child, .q45 .q45-tabelle td:first-child { text-align: left; }
 .q45 .q45-tabelle thead th { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--q45-rot); border-bottom: 2px solid var(--q45-rot); font-weight: 600; }
@@ -196,6 +207,9 @@
 @media (max-width: 640px) {
   .q45 .et_pb_button, .q45 .et_pb_button:hover { letter-spacing: 0.01em; padding-left: 18px; padding-right: 18px; text-align: center; }
   .q45 .q45-tabelle table { min-width: 0; }
+  .q45 .q45-kap > summary { font-size: 1.35rem; padding: 12px 0; border-top: 2px solid var(--q45-rot); border-bottom: 1px solid var(--q45-linie); }
+  .q45 .q45-kap[open] > summary { border-bottom-color: transparent; }
+  .q45 .q45-hoch img { aspect-ratio: 3 / 2; }
   .q45 .q45-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .q45 .q45-tabelle tbody tr { display: block; padding: 14px 0; border-bottom: 2px solid var(--q45-rot); }
   .q45 .q45-tabelle tbody th { display: block; border: 0; padding: 0 0 6px; font-family: var(--q45-font-titel); font-size: 1.35rem; }
@@ -314,6 +328,9 @@
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_4_4 et-last-child">
       <div class="et_pb_module et_pb_text q45-tabelle"><div class="et_pb_text_inner">
+        <!-- Aufklappbar: am Desktop offen, auf dem Handy (bis 640 px) per Skript zugeklappt. Ohne JavaScript bleibt sie überall offen. -->
+        <details class="q45-kap" open>
+        <summary>Kapazitäten im Überblick</summary>
         <table>
           <caption>Kapazitäten im Überblick</caption>
           <thead><tr><th scope="col">Raum</th><th scope="col">Stehempfang</th><th scope="col">Steh-Sitz-Kombination</th><th scope="col">Bankett, eckige Tische</th><th scope="col">Bankett, runde Tische</th></tr></thead>
@@ -325,6 +342,8 @@
           </tbody>
         </table>
         <p class="q45-hinweis">Alle Angaben in Personen. Die Gästezahl hängt von der gewählten Bestuhlung ab.</p>
+        </details>
+        <script>(function(){var d=document.querySelector('.q45 .q45-kap');if(d&&window.matchMedia&&window.matchMedia('(max-width: 640px)').matches){d.removeAttribute('open');}})();</script>
       </div></div>
     </div>
   </div>

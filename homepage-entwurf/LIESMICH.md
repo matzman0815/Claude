@@ -36,7 +36,7 @@ Das HTML folgt der Divi-Struktur Sektion → Zeile → Spalte → Modul und nutz
 | 6 | Anfrage | 4_4 | Überschrift, Text, Button |
 | 7 | Kontakt | 1_3 × 3 | je Blurb |
 
-Das CSS aus dem `<style>`-Block gehört dann nach Divi → Theme-Optionen → Benutzerdefiniertes CSS. Alle Regeln beginnen mit `.q45`; diese Klasse der Seite oder den Sektionen als CSS-Klasse geben (Erweitert → CSS-ID & Klassen). Die eigenen Klassen (`q45-hero`, `q45-rahmen`, `q45-raum`, `q45-kompakt` …) an den jeweiligen Modulen eintragen. Die Zeile mit den vier Raumkarten bekommt die Klasse `q45-raumreihe` (Zeileneinstellungen → Erweitert → CSS-Klasse); sie ordnet die Karten zu 4 nebeneinander ab 1160 px, 2 × 2 darunter und untereinander unter 640 px, damit nie 3 + 1 entsteht.
+Das CSS aus dem `<style>`-Block gehört dann nach Divi → Theme-Optionen → Benutzerdefiniertes CSS. Alle Regeln beginnen mit `.q45`; diese Klasse der Seite oder den Sektionen als CSS-Klasse geben (Erweitert → CSS-ID & Klassen). Die eigenen Klassen (`q45-hero`, `q45-rahmen`, `q45-raum`, `q45-kompakt` …) an den jeweiligen Modulen eintragen. Die Kapazitäts-Tabelle samt `<details>`, `<summary>` und dem kurzen `<script>` gehört im Text-Modul in den Reiter „Code“ (Text-Ansicht). Entfernt WordPress das `<script>`, bleibt die Tabelle auch auf dem Handy offen; sonst funktioniert alles. Die Zeile mit den vier Raumkarten bekommt die Klasse `q45-raumreihe` (Zeileneinstellungen → Erweitert → CSS-Klasse); sie ordnet die Karten zu 4 nebeneinander ab 1160 px, 2 × 2 darunter und untereinander unter 640 px, damit nie 3 + 1 entsteht.
 
 ## Farben und Schriften
 
@@ -78,6 +78,8 @@ Geprüft mit dem Skill `apple-design` (nur die plattformneutralen Grundlagen: Ba
 - **Vier Raumkarten:** Grüner Salon und Destille haben je eine eigene Karte mit Foto aus der Mediathek. Die Buttons in den Karten sind kompakter und bleiben bei jeder Breite einzeilig (geprüft von 320 bis 1920 px in 10-px-Schritten).
 - **Foto Champagner-Bar korrigiert:** Das bisherige Bild (`2026/10/Bild-2.jpeg`, grüne Stühle) zeigte den Grünen Salon. Jetzt: `2026/12/Champagne-Bar-scaled.jpg`. Damit ist auch das Bild mit dem Fotografen-Wasserzeichen von der Startseite verschwunden.
 - **Anfrage-Button:** „Jetzt Wunschtermin anfragen“ heißt nun „Wunschtermin anfragen“; das Füllwort ließ den Button auf kleinen Handys umbrechen.
+- **Kapazitäten aufklappbar:** Die Tabelle steckt in einem aufklappbaren Bereich (`<details>`). Am Desktop ist er offen, auf dem Handy (bis 640 px) zugeklappt; das spart dort etwa 1100 px Scrollweg. Die Gästezahl beim Stehempfang steht ohnehin in jeder Raumkarte. Ohne JavaScript bleibt die Tabelle überall offen.
+- **Hochzeitsbild auf dem Handy:** im Querformat 3 : 2 statt 4 : 5, damit es nicht fast eine ganze Bildschirmhöhe einnimmt.
 
 ### Verwendete Raumfotos (Mediathek, Dezember 2026)
 
