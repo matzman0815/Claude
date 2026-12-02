@@ -129,13 +129,13 @@ Beim Nachbau im Builder diese Bilder im Bild-Modul aus der Mediathek wählen; Di
 | 1 | Hero | 4_4 | Text, Überschrift (H1), Text, Button |
 | 2 | Großer Saal | 1_2 + 1_2 | Bild / Überschrift, Text, Text mit `<dl>` (Klasse `q45-fakten`) |
 | 3 | Räume | 4_4, dann 1_3 × 3, dann 4_4 | Überschrift, Text / je Bild, Überschrift (H3), Text, Text / Text mit Tabelle, Button |
-| 4 | Technik | 1_2 + 1_2 | Überschrift, 4 × Blurb (Spalte mit Klasse `q45-zweier`) / Bild |
+| 4 | Technik | 1_2 + 1_2 | Überschrift, 4 × Blurb (Spalte mit Klasse `q45-zweier`) / Bild; Zeile mit Klasse `q45-bild-oben`, damit das Bild unter 900 px über dem Text steht |
 | 5 | Geschichte | 1_2 + 1_2 | Bild / Text, Überschrift, Text |
 | 6 | Häufige Fragen | 4_4 | Überschrift, Text mit 6 × `<details>` (Sektion mit Klasse `q45-faq`) |
 | 7 | Anfrage | 4_4 | Überschrift, Text, Button |
 | 8 | Kontakt | 1_3 × 3 | je Blurb |
 
-Die Zeile mit den Raumkarten bekommt die Klassen `q45-raumreihe q45-drei`. Das Ergänzungs-CSS (Block „Hochzeitsseite“ am Ende des `<style>`) gehört ebenfalls nach Divi → Theme-Optionen → Benutzerdefiniertes CSS.
+Die Zeile mit den Raumkarten bekommt die Klassen `q45-raumreihe q45-drei`. Die Dachzeile im Hero im Text-Modul (Reiter „Code“) so eintragen: `<span>Hochzeitslocation in <span class="q45-nur-breit">Berlin-</span>Charlottenburg</span>`. Auf dem Handy entfällt „Berlin-“, sonst bräche die Zeile am Bindestrich um. Das Ergänzungs-CSS (Block „Hochzeitsseite“ am Ende des `<style>`) gehört ebenfalls nach Divi → Theme-Optionen → Benutzerdefiniertes CSS.
 
 **Geprüft:** 320–1920 px in 10-px-Schritten: kein Querscrollen, keine umbrechenden Buttons, Karten nie 2 + 1, Unterzeilen höchstens zwei Zeilen, Fließtext in den Karten auf gleicher Höhe, keine abgeschnittenen Überschriften.
 

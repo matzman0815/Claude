@@ -262,6 +262,12 @@
 .q45 .q45-faq summary:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 4px; }
 .q45 .q45-faq details > p { max-width: 68ch; padding: 0 0 20px; margin: 0; color: var(--q45-text-leise); }
 @media (max-width: 640px) { .q45 .q45-faq summary h3 { font-size: 1.22rem; } }
+
+/* Handy: Bild über dem Text, damit die vier Textblöcke nicht ohne Bild aufeinander folgen */
+@media (max-width: 899px) { .q45 .q45-bild-oben > .et_pb_column:last-child { order: -1; } }
+/* Handy: Dachzeile im Hero kürzen, sonst bricht „Berlin-Charlottenburg“ am Bindestrich um */
+@media (max-width: 640px) { .q45 .q45-nur-breit { display: none; } }
+/* Die Dachzeile ist ein Flex-Container (Zierlinien); der Text steht deshalb in einem eigenen <span>, sonst würde jedes Textstück ein eigenes Flex-Element */
 </style>
 <div class="q45">
 <!-- ============================================================
@@ -273,7 +279,7 @@
 <div class="et_pb_section et_section_regular q45-hero" id="start" style="background-image:url('https://queens45.de/wp-content/uploads/2026/10/Grosser-Saal-rund-eckig-scaled.jpg')">
   <div class="et_pb_row">
     <div class="et_pb_column et_pb_column_4_4 et-last-child">
-      <div class="et_pb_module et_pb_text et_pb_text_align_center q45-eyebrow"><div class="et_pb_text_inner"><p>Hochzeitslocation in Berlin-Charlottenburg</p></div></div>
+      <div class="et_pb_module et_pb_text et_pb_text_align_center q45-eyebrow"><div class="et_pb_text_inner"><p><span>Hochzeitslocation in <span class="q45-nur-breit">Berlin-</span>Charlottenburg</span></p></div></div>
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h1 class="et_pb_module_header">Ihre Hochzeit im Glanz der Goldenen 20er</h1></div></div>
       <div class="et_pb_module et_pb_text et_pb_text_align_center"><div class="et_pb_text_inner"><p>Feiern Sie unter funkelnden Kronleuchtern und 9,60 Meter hohen Decken. Der Große Saal mit Bühne und roten Samtvorhängen bietet Platz für bis zu 300 Gäste.</p></div></div>
       <div class="et_pb_module et_pb_button_module_wrapper et_pb_text_align_center"><a class="et_pb_button q45-btn-signal" href="https://queens45.de/?page_id=183">Jetzt unverbindlich anfragen</a></div>
@@ -370,10 +376,11 @@
      SEKTION 4 · TECHNIK UND BÜHNE
      Divi: Sektion (regulär), Hintergrund weiß
      Zeile: 2 Spalten (1_2 + 1_2)
+     Zeile mit Klasse q45-bild-oben (auf dem Handy steht das Bild über dem Text)
      Spalte 1 (Klasse q45-zweier): Überschrift (H2) · 4 × Blurb (ohne Icon, Titel H3, Klasse q45-kompakt) · Spalte 2: Bild
      ============================================================ -->
 <div class="et_pb_section et_section_regular" id="technik">
-  <div class="et_pb_row">
+  <div class="et_pb_row q45-bild-oben">
     <div class="et_pb_column et_pb_column_1_2 q45-zweier">
       <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Alles bereit für Reden, Livemusik und Tanz</h2></div></div>
       <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Bühne</h3><div class="et_pb_blurb_description"><p>Fest installiert, vor schweren roten Vorhängen: der Rahmen für Ansprachen und Auftritte.</p></div></div></div></div>
