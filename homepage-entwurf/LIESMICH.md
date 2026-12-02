@@ -98,3 +98,45 @@ Beim Nachbau im Builder diese Bilder im Bild-Modul aus der Mediathek wählen; Di
 - **Großer Saal, Steh-Sitz-Kombination:** Auf der Website steht keine Zahl, in der Tabelle steht „auf Anfrage“.
 - **Buttons:** Es gibt noch keine eigenen Raumseiten. „Hochzeit im Großen Saal“ führt zur Hochzeitsseite, alle Anfrage-Buttons direkt zur Kontaktseite. Sobald es Raumseiten gibt, die Raum-Buttons dorthin umstellen.
 - **Links:** Sie zeigen auf die heutigen Adressen (`?page_id=141`, `?page_id=183`, `?page_id=128`). Nach der Umstellung der Permalinks anpassen.
+
+## Hochzeitsseite (`page_id=141`, Dezember 2026)
+
+| Datei | Zweck |
+|---|---|
+| `hochzeit.html` | Vorschau mit Kopf, Fuß, SEO-Tags und FAQ-JSON-LD. Nutzt dasselbe CSS wie die Startseite plus einen Ergänzungsblock am Ende. |
+| `hochzeit-divi-code-modul.html` | Nur der Seiteninhalt (8 Sektionen) plus `<style>`, Bilder aus der Mediathek. |
+| `bilder/tafeln-im-saal.webp`, `bilder/saal-buehne-licht.webp` | Neu, aus `2026/10/Tafeln-im-Saal.jpeg` und `2026/10/Runde-Tische-Palmen.jpeg`. |
+
+### Was sich gegenüber der Live-Seite ändert
+
+- **Kaputtes behoben:** Das englische Formular (Name, Email Address, Message, Submit), die Überschrift „Address“ und die Links `mailto:#` und `#` („Folgen“) sind ersetzt durch eine Anfrage-Sektion mit Button zur Kontaktseite und die Kontaktzeile der Startseite. Die Buttons der Live-Seite haben kein Linkziel; jetzt führen alle zur Kontaktseite.
+- **Fehlendes Bild:** Neben „Charlottenburger Festsäle mit Geschichte“ stand ein leerer grauer Platzhalter (800 × 800). Jetzt steht dort das Foto des Eingangs.
+- **Kapazitäts-Tabelle:** Der Große Saal fehlte, obwohl er der Hauptraum ist (Zahlen stammen aus den FAQ der Live-Seite). Die vier Füllspalten „Räume kombinieren“, „Bestuhlungsarten“, „Feierablauf“ und „Planungshinweise“ entfallen; ihr einziger Fakt (Champagner-Bar und Grüner Salon zusammen ca. 210 m²) steht im Hinweis unter der Tabelle. Aufklappbar wie auf der Startseite.
+- **Überschriften:** Vorher zwei H1, eine H4 vor der H1 und H3/H4/H5 durcheinander. Jetzt eine H1, darunter H2 je Sektion und H3 für Karten und Fragen.
+- **Raumkarten:** Destille, Grüner Salon und Champagner-Bar mit Foto in der Reihenfolge des Abends (Empfang, Lounge, Ausklang). Drei nebeneinander, unter 861 px untereinander.
+- **Großer Saal:** Die Kennzahlen (300 / 180 / 120 Gäste, 9,60 m) stehen als Liste neben dem Bild statt im Fließtext.
+- **Technik:** Vier Blurbs ohne die vier Buttons „Bühne anfragen“, „Ton besprechen“, „Licht planen“, „Feier gestalten“. Alle führten zum selben Ziel; ein Anfrage-Button folgt weiter unten.
+- **Häufige Fragen:** Aufklappbar (`<details>`), Antworten unverändert in der Sache, „qm“ einheitlich als „m²“. Im Builder alternativ je Frage ein Modul „Umschalten“ (Toggle).
+- **Title und Description:** Die Live-Description ist abgeschnittener Fließtext („…Vor einer Bühne mit&hellip;“). Neu, im SEO-Plugin eintragen:
+  - Title: `Hochzeitslocation Berlin im 20er-Stil | Queens 45 BC`
+  - Description: `Hochzeit im Stil der Goldenen 20er in Berlin-Charlottenburg: Ballsaal mit Bühne für bis zu 300 Gäste, Empfang in Destille oder Champagner-Bar. Jetzt anfragen.`
+- **FAQ-JSON-LD:** steht in `hochzeit.html`. Google zeigt FAQ-Rich-Results seit 2023 nur noch für Behörden- und Gesundheitsseiten; das Markup hilft trotzdem KI-Suchen beim Verstehen. Einbinden über das SEO-Plugin oder Divi → Theme-Optionen → Integration (nur für diese Seite).
+
+### Im Builder nachbauen
+
+| Nr. | Sektion | Spalten | Module |
+|---|---|---|---|
+| 1 | Hero | 4_4 | Text, Überschrift (H1), Text, Button |
+| 2 | Großer Saal | 1_2 + 1_2 | Bild / Überschrift, Text, Text mit `<dl>` (Klasse `q45-fakten`) |
+| 3 | Räume | 4_4, dann 1_3 × 3, dann 4_4 | Überschrift, Text / je Bild, Überschrift (H3), Text, Text / Text mit Tabelle, Button |
+| 4 | Technik | 1_2 + 1_2 | Überschrift, 4 × Blurb (Spalte mit Klasse `q45-zweier`) / Bild; Zeile mit Klasse `q45-bild-oben`, damit das Bild unter 900 px über dem Text steht |
+| 5 | Geschichte | 1_2 + 1_2 | Bild / Text, Überschrift, Text |
+| 6 | Häufige Fragen | 4_4 | Überschrift, Text mit 6 × `<details>` (Sektion mit Klasse `q45-faq`) |
+| 7 | Anfrage | 4_4 | Überschrift, Text, Button |
+| 8 | Kontakt | 1_3 × 3 | je Blurb |
+
+Die Zeile mit den Raumkarten bekommt die Klassen `q45-raumreihe q45-drei`. Die Dachzeile im Hero im Text-Modul (Reiter „Code“) so eintragen: `<span>Hochzeitslocation in <span class="q45-nur-breit">Berlin-</span>Charlottenburg</span>`. Auf dem Handy entfällt „Berlin-“, sonst bräche die Zeile am Bindestrich um. Das Ergänzungs-CSS (Block „Hochzeitsseite“ am Ende des `<style>`) gehört ebenfalls nach Divi → Theme-Optionen → Benutzerdefiniertes CSS.
+
+**Geprüft:** 320–1920 px in 10-px-Schritten: kein Querscrollen, keine umbrechenden Buttons, Karten nie 2 + 1, Unterzeilen höchstens zwei Zeilen, Fließtext in den Karten auf gleicher Höhe, keine abgeschnittenen Überschriften.
+
+**Offen:** Die Gold-Schrift für die Live-Tabelle (CSS-Snippet aus dem Chat) wird mit diesem Entwurf überflüssig, weil die alte 6-Spalten-Tabelle entfällt.

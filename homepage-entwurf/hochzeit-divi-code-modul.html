@@ -1,0 +1,471 @@
+<!--
+  Queens 45 BC – Hochzeitsseite (page_id=141) als Divi-Code-Modul
+  Einfügen: Divi-Builder → Sektion (Innenabstand 0) → Zeile mit 1 Spalte (Breite 100 %, max. Breite keine, Innenabstand 0) → Modul „Code“.
+  Kopf und Fuß kommen vom Divi-Theme und sind hier nicht enthalten. Title, Meta-Description und FAQ-JSON-LD stehen in hochzeit.html (siehe LIESMICH.md).
+  Bilder: bestehende Mediathek-URLs der Live-Seite.
+-->
+<style>
+/* Queens 45 BC – Startseite und Hochzeitsseite. Alles unter .q45 gekapselt, damit es sich nicht mit dem Divi-CSS beißt.
+   Layout: weiße und dunkelrote Bänder im Wechsel; der Doppelrahmen des Logos kehrt als Motiv in Hero, Raumkarten und Anfrage wieder. */
+.q45 {
+  /* Farben: Divi Global Colors und Button-Presets der Live-Seite */
+  --q45-rot: #680909;        /* --gcid-primary-color */
+  --q45-gold: #e09900;       /* --gcid-secondary-color */
+  --q45-rot-button: #780000; /* Button-Preset Standard */
+  --q45-rot-signal: #c1121f; /* Button-Preset Hero */
+  --q45-nacht: #0e0c19;      /* dunkler Flächenton der Live-Seite */
+  --q45-text: #0a0a0a;       /* --gcid-heading-color */
+  --q45-text-leise: #3c3a47;
+  --q45-hell: #f7f1f0;       /* aufgehellter Schriftton des Logos (#e6d4d3) */
+  --q45-weiss: #ffffff;
+  --q45-linie: #e6d4d3;
+  /* Schriften: wie auf der Live-Seite */
+  --q45-font-titel: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --q45-font-text: 'Proza Libre', Helvetica, Arial, Lucida, sans-serif;
+  --q45-breite: 1160px;
+
+  color-scheme: light;
+  background: var(--q45-weiss);
+  color: var(--q45-text);
+  font-family: var(--q45-font-text);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.q45 *, .q45 *::before, .q45 *::after { box-sizing: border-box; }
+.q45 img { display: block; max-width: 100%; height: auto; }
+.q45 p { margin: 0 0 1em; padding: 0; }
+.q45 p:last-child { margin-bottom: 0; }
+.q45 a { color: var(--q45-rot); }
+/* Fokusring: Gold hat auf Weiß nur 2,4:1, daher Rot auf hellem Grund (12,9:1), Gold auf dunklem (≥ 5,3:1) */
+.q45 a:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 3px; }
+.q45 .q45-hero a:focus-visible, .q45 .q45-anfrage a:focus-visible,
+.q45 .q45-topbar a:focus-visible, .q45 .q45-fuss a:focus-visible { outline-color: var(--q45-gold); }
+
+/* ---------- Divi-Grundgerüst: Sektion → Zeile → Spalte ---------- */
+.q45 .et_pb_section { position: relative; margin: 0; padding: clamp(56px, 8vw, 104px) 0; background: var(--q45-weiss); }
+.q45 .et_pb_row {
+  width: 100%; max-width: var(--q45-breite); margin: 0 auto; padding-block: 0;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center;
+}
+.q45 .et_pb_row + .et_pb_row { margin-top: clamp(32px, 4vw, 52px); }
+.q45 .et_pb_column { float: none; width: auto; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.q45 .et_pb_column_4_4 { flex: 1 1 100%; }
+.q45 .et_pb_column_1_2 { flex: 1 1 400px; }
+.q45 .et_pb_column_1_3 { flex: 1 1 290px; }
+.q45 .et_pb_module { margin: 0; }
+
+/* ---------- Module ---------- */
+.q45 .et_pb_module_header, .q45 h1, .q45 h2, .q45 h3 {
+  font-family: var(--q45-font-titel); font-weight: 600; color: var(--q45-text);
+  line-height: 1.12; margin: 0; padding: 0; text-wrap: balance;
+}
+.q45 h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); letter-spacing: -0.01em; }
+.q45 h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.q45 h3 { font-size: 1.75rem; }
+.q45 .et_pb_text_inner { max-width: 62ch; }
+.q45 .et_pb_text_align_center { text-align: center; }
+.q45 .et_pb_text_align_center .et_pb_text_inner { margin-inline: auto; }
+
+.q45 .q45-eyebrow p {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--q45-rot);
+  display: flex; align-items: center; gap: 14px; margin: 0;
+}
+.q45 .q45-eyebrow p::before { content: ""; width: 44px; height: 1px; background: var(--q45-gold); flex: none; }
+.q45 .q45-eyebrow.et_pb_text_align_center p { justify-content: center; }
+.q45 .q45-eyebrow.et_pb_text_align_center p::after { content: ""; width: 44px; height: 1px; background: var(--q45-gold); flex: none; }
+
+.q45 .et_pb_button_module_wrapper { margin-top: 6px; }
+.q45 .et_pb_button_module_wrapper.et_pb_text_align_center { text-align: center; }
+.q45 .et_pb_button {
+  display: inline-block; font-family: var(--q45-font-text); font-weight: 700; font-size: 14px; line-height: 1.4;
+  letter-spacing: 0.04em; text-decoration: none; padding: 13px 26px; border: 0; border-radius: 100px;
+  background: var(--q45-rot-button); color: var(--q45-weiss);
+  transition: background-color .2s ease, color .2s ease;
+}
+.q45 .et_pb_button::after, .q45 .et_pb_button::before { display: none; }
+.q45 .et_pb_button:hover { background: var(--q45-rot); color: var(--q45-gold); padding: 13px 26px; border: 0; }
+.q45 .et_pb_button.q45-btn-signal { background: var(--q45-rot-signal); }
+.q45 .et_pb_button.q45-btn-hell { background: var(--q45-weiss); color: var(--q45-rot-button); }
+.q45 .et_pb_button.q45-btn-hell:hover { background: var(--q45-gold); color: var(--q45-nacht); }
+
+.q45 .et_pb_image { line-height: 0; }
+.q45 .et_pb_image_wrap { display: block; position: relative; }
+.q45 .et_pb_image img { width: 100%; object-fit: cover; }
+/* Doppelrahmen wie im Logo */
+.q45 .q45-rahmen .et_pb_image_wrap { padding: 10px; border: 1px solid var(--q45-rot); }
+.q45 .q45-rahmen .et_pb_image_wrap::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--q45-gold); pointer-events: none; }
+.q45 .q45-quer img { aspect-ratio: 3 / 2; }
+.q45 .q45-hoch img { aspect-ratio: 4 / 5; }
+
+/* ---------- Hero ---------- */
+.q45 .q45-hero { background: var(--q45-nacht) center / cover no-repeat; padding: clamp(72px, 12vw, 150px) 0; }
+.q45 .q45-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,12,25,.62), rgba(60,6,6,.72)); }
+.q45 .q45-hero .et_pb_row { position: relative; }
+.q45 .q45-hero .et_pb_column { align-items: center; text-align: center; gap: 22px; }
+.q45 .q45-hero h1, .q45 .q45-hero .et_pb_text { color: var(--q45-weiss); }
+.q45 .q45-hero .q45-eyebrow p { color: var(--q45-gold); }
+.q45 .q45-hero .et_pb_text_inner { font-size: 1.15rem; max-width: 56ch; }
+.q45 .q45-hero h1 { max-width: 16ch; }
+.q45 .q45-hero .et_pb_column::before,
+.q45 .q45-hero .et_pb_column::after { content: ""; width: min(220px, 60%); height: 5px; border-block: 1px solid var(--q45-gold); }
+
+/* ---------- Bänder ---------- */
+.q45 .q45-band-hell { background: var(--q45-hell); }
+
+/* ---------- Räume ---------- */
+.q45 .q45-raeume .et_pb_row { align-items: stretch; }
+.q45 .q45-raum { background: var(--q45-weiss); border: 1px solid var(--q45-linie); padding: 14px 14px 26px; gap: 12px; }
+.q45 .q45-raum > :not(.et_pb_image) { padding-inline: 10px; }
+.q45 .q45-raum .et_pb_button_module_wrapper { margin-top: auto; padding-top: 10px; }
+.q45 .q45-raum .q45-unterzeile p { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--q45-rot); margin: 0; }
+.q45 .q45-raum .et_pb_text { font-size: 0.97rem; }
+/* Vier Raumkarten: 4 nebeneinander, darunter 2 × 2, auf dem Handy untereinander (nie 3 + 1) */
+.q45 .q45-raumreihe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+/* Divi setzt Spaltenbreiten (1_4 ≈ 20 %), Außenabstände und einen Clearfix an der Zeile; im Raster würde das die Karten stauchen bzw. eine leere Zelle erzeugen */
+.q45 .q45-raumreihe > .et_pb_column { width: auto !important; max-width: none !important; margin: 0 !important; float: none !important; }
+.q45 .q45-raumreihe::before, .q45 .q45-raumreihe::after { display: none !important; }
+.q45 .q45-raum h3 { font-size: 1.5rem; }
+/* Buttons in den schmalen Raumkarten: volle Kartenbreite, etwas kleiner, damit sie einzeilig bleiben */
+.q45 .q45-raumreihe .et_pb_button { display: block; text-align: center; font-size: 13px; letter-spacing: 0.02em; padding: 13px 12px; }
+.q45 .q45-raumreihe .et_pb_button:hover { padding: 13px 12px; }
+/* Unterzeile immer zwei Zeilen hoch, damit der Fließtext in nebeneinanderstehenden Karten auf gleicher Höhe beginnt (nur wenn Karten nebeneinander stehen) */
+@media (min-width: 641px) { .q45 .q45-raumreihe .q45-unterzeile p { min-height: calc(2em * 1.65); } }
+@media (max-width: 1159px) { .q45 .q45-raumreihe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .q45 .q45-raumreihe { grid-template-columns: 1fr; } }
+
+.q45 .q45-tabelle { width: 100%; overflow-x: auto; }
+.q45 .q45-tabelle .et_pb_text_inner { max-width: none; }
+.q45 .q45-tabelle table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; background: var(--q45-weiss); }
+.q45 .q45-tabelle caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* sichtbarer Titel ist das <summary> */
+.q45 .q45-kap > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 0 12px;
+  font-family: var(--q45-font-titel); font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--q45-text);
+}
+.q45 .q45-kap > summary::-webkit-details-marker { display: none; }
+.q45 .q45-kap > summary::after {
+  content: ""; flex: none; width: 11px; height: 11px; margin-right: 6px;
+  border-right: 2px solid var(--q45-rot); border-bottom: 2px solid var(--q45-rot); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease;
+}
+.q45 .q45-kap[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.q45 .q45-kap > summary:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 4px; }
+.q45 .q45-tabelle th, .q45 .q45-tabelle td { padding: 12px 14px; text-align: right; border: 0; border-bottom: 1px solid var(--q45-linie); }
+.q45 .q45-tabelle th:first-child, .q45 .q45-tabelle td:first-child { text-align: left; }
+.q45 .q45-tabelle thead th { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--q45-rot); border-bottom: 2px solid var(--q45-rot); font-weight: 600; }
+.q45 .q45-tabelle tbody th { font-weight: 600; color: var(--q45-text); }
+.q45 .q45-tabelle .q45-hinweis { font-size: 0.85rem; color: var(--q45-text-leise); margin-top: 10px; }
+
+/* ---------- Ausstattung / Kontakt (Blurbs) ---------- */
+.q45 .q45-blurbs .et_pb_row { align-items: stretch; }
+.q45 .et_pb_blurb { background: transparent; }
+.q45 .et_pb_blurb_content { max-width: none; margin: 0; text-align: left; }
+.q45 .et_pb_blurb_container { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.q45 .et_pb_blurb .et_pb_module_header { font-size: 1.6rem; padding: 14px 0 0; border-top: 5px double var(--q45-gold); }
+.q45 .et_pb_blurb_description { max-width: 46ch; }
+.q45 .q45-kompakt .et_pb_module_header { font-size: 1.3rem; padding-top: 10px; border-top-width: 3px; }
+.q45 .q45-kompakt .et_pb_blurb_container { gap: 4px; }
+.q45 .q45-kontakt { padding-block: clamp(40px, 6vw, 72px); }
+.q45 .q45-kontakt .et_pb_row { align-items: flex-start; }
+.q45 .q45-kontakt .et_pb_blurb .et_pb_module_header { font-family: var(--q45-font-text); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--q45-rot); }
+.q45 .q45-kontakt .et_pb_blurb_description { font-family: var(--q45-font-titel); font-size: 1.45rem; line-height: 1.3; font-weight: 500; overflow-wrap: anywhere; }
+.q45 .q45-kontakt a { color: inherit; text-decoration-color: var(--q45-gold); text-underline-offset: 4px; }
+
+/* ---------- Anfrage ---------- */
+.q45 .q45-anfrage { background: var(--q45-nacht) center / cover no-repeat; padding: clamp(64px, 9vw, 120px) 0; }
+.q45 .q45-anfrage::before { content: ""; position: absolute; inset: 0; background: rgba(104, 9, 9, .86); }
+.q45 .q45-anfrage .et_pb_row { position: relative; }
+.q45 .q45-anfrage .et_pb_column {
+  align-items: center; text-align: center; gap: 20px; padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 56px);
+  border: 1px solid rgba(255,255,255,.7); outline: 1px solid var(--q45-gold); outline-offset: -8px;
+}
+.q45 .q45-anfrage h2, .q45 .q45-anfrage .et_pb_text { color: var(--q45-weiss); }
+
+/* ---------- Kopf und Fuß (im Divi-Theme: Header/Footer bzw. Theme Builder) ---------- */
+.q45 .q45-topbar { background: var(--q45-rot); color: var(--q45-weiss); font-size: 0.85rem; }
+.q45 .q45-topbar .q45-innen, .q45 .q45-kopf .q45-innen, .q45 .q45-fuss .q45-innen {
+  max-width: var(--q45-breite); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
+}
+.q45 .q45-topbar .q45-innen { padding-block: 8px; justify-content: flex-end; }
+.q45 .q45-topbar a { color: inherit; text-decoration: none; }
+.q45 .q45-topbar a:hover { color: var(--q45-gold); }
+.q45 .q45-kopf { background: var(--q45-weiss); border-bottom: 1px solid var(--q45-linie); }
+.q45 .q45-kopf .q45-innen { padding-block: 14px; }
+.q45 .q45-logo img { width: 190px; }
+.q45 .q45-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; }
+.q45 .q45-nav a { color: var(--q45-text); text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block; padding: 10px 0; border-bottom: 2px solid transparent; }
+.q45 .q45-nav a:hover, .q45 .q45-nav a[aria-current="page"] { border-bottom-color: var(--q45-gold); color: var(--q45-rot); }
+.q45 .q45-nav .et_pb_button { color: var(--q45-weiss); border-bottom: 0; padding: 10px 20px; }
+.q45 .q45-nav .et_pb_button:hover { color: var(--q45-gold); padding: 10px 20px; }
+.q45 .q45-fuss { background: var(--q45-nacht); color: rgba(255,255,255,.82); font-size: 0.88rem; }
+.q45 .q45-fuss .q45-innen { padding-block: 22px; }
+.q45 .q45-fuss a { color: var(--q45-weiss); }
+.q45 .q45-fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+
+@media (max-width: 640px) {
+  .q45 .et_pb_button, .q45 .et_pb_button:hover { letter-spacing: 0.01em; padding-left: 18px; padding-right: 18px; text-align: center; }
+  .q45 .q45-tabelle table { min-width: 0; }
+  .q45 .q45-kap > summary { font-size: 1.35rem; padding: 12px 0; border-top: 2px solid var(--q45-rot); border-bottom: 1px solid var(--q45-linie); }
+  .q45 .q45-kap[open] > summary { border-bottom-color: transparent; }
+  .q45 .q45-hoch img { aspect-ratio: 3 / 2; }
+  .q45 .q45-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .q45 .q45-tabelle tbody tr { display: block; padding: 14px 0; border-bottom: 2px solid var(--q45-rot); }
+  .q45 .q45-tabelle tbody th { display: block; border: 0; padding: 0 0 6px; font-family: var(--q45-font-titel); font-size: 1.35rem; }
+  .q45 .q45-tabelle td { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; text-align: right; }
+  .q45 .q45-tabelle td::before { content: attr(data-label); text-align: left; color: var(--q45-text-leise); }
+  .q45 { font-size: 16px; }
+  .q45 .q45-kopf .q45-innen { justify-content: center; }
+  .q45 .q45-nav ul { justify-content: center; }
+  .q45 .q45-topbar .q45-innen { justify-content: center; }
+  .q45 .q45-fuss .q45-innen { justify-content: center; text-align: center; }
+  .q45 .q45-eyebrow.et_pb_text_align_center p::before, .q45 .q45-eyebrow.et_pb_text_align_center p::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .q45 * { transition: none !important; } }
+
+/* ================= Hochzeitsseite: Ergänzungen zum Startseiten-CSS ================= */
+/* Kennzahlen Großer Saal: große Zahl oben, Beschriftung darunter (vorgelesen wird Beschriftung, dann Zahl) */
+.q45 .q45-fakten .et_pb_text_inner { max-width: none; }
+.q45 .q45-fakten dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin: 6px 0 0; }
+.q45 .q45-fakten dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding-top: 10px; border-top: 3px double var(--q45-gold); }
+.q45 .q45-fakten dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--q45-rot); line-height: 1.4; }
+.q45 .q45-fakten dd { margin: 0; font-family: var(--q45-font-titel); font-size: 2.2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: lining-nums; }
+
+/* Drei Raumkarten (Empfang, Lounge, Ausklang): 3 nebeneinander, unter 861 px untereinander (nie 2 + 1) */
+.q45 .q45-raumreihe.q45-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1159px) { .q45 .q45-raumreihe.q45-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .q45 .q45-raumreihe.q45-drei { grid-template-columns: 1fr; }
+  .q45 .q45-raumreihe.q45-drei .q45-unterzeile p { min-height: 0; }
+}
+
+/* Technik: vier kompakte Blurbs im 2 × 2-Raster neben dem Bild */
+.q45 .q45-zweier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; align-content: center; }
+.q45 .q45-zweier > .et_pb_heading, .q45 .q45-zweier > .et_pb_text { grid-column: 1 / -1; }
+@media (max-width: 560px) { .q45 .q45-zweier { grid-template-columns: 1fr; } }
+
+/* Häufige Fragen: aufklappbar (im Builder: Modul „Umschalten“/Toggle) */
+.q45 .q45-faq .et_pb_row { max-width: 900px; }
+.q45 .q45-faq .et_pb_text_inner { max-width: none; }
+.q45 .q45-faq details { border-bottom: 1px solid var(--q45-linie); }
+.q45 .q45-faq details:first-of-type { border-top: 2px solid var(--q45-rot); }
+.q45 .q45-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; }
+.q45 .q45-faq summary::-webkit-details-marker { display: none; }
+.q45 .q45-faq summary h3 { font-size: 1.4rem; line-height: 1.25; }
+.q45 .q45-faq summary::after {
+  content: ""; flex: none; width: 11px; height: 11px; margin-right: 6px;
+  border-right: 2px solid var(--q45-rot); border-bottom: 2px solid var(--q45-rot); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease;
+}
+.q45 .q45-faq details[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.q45 .q45-faq summary:focus-visible { outline: 3px solid var(--q45-rot); outline-offset: 4px; }
+.q45 .q45-faq details > p { max-width: 68ch; padding: 0 0 20px; margin: 0; color: var(--q45-text-leise); }
+@media (max-width: 640px) { .q45 .q45-faq summary h3 { font-size: 1.22rem; } }
+
+/* Handy: Bild über dem Text, damit die vier Textblöcke nicht ohne Bild aufeinander folgen */
+@media (max-width: 899px) { .q45 .q45-bild-oben > .et_pb_column:last-child { order: -1; } }
+/* Handy: Dachzeile im Hero kürzen, sonst bricht „Berlin-Charlottenburg“ am Bindestrich um */
+@media (max-width: 640px) { .q45 .q45-nur-breit { display: none; } }
+/* Die Dachzeile ist ein Flex-Container (Zierlinien); der Text steht deshalb in einem eigenen <span>, sonst würde jedes Textstück ein eigenes Flex-Element */
+</style>
+<div class="q45">
+<!-- ============================================================
+     SEKTION 1 · HERO
+     Divi: Sektion (regulär), Hintergrundbild „Großer Saal“ + dunkler Verlauf
+     Zeile: 1 Spalte (4_4)
+     Module: Text (Dachzeile) · Überschrift (H1) · Text · Button
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-hero" id="start" style="background-image:url('https://queens45.de/wp-content/uploads/2026/10/Grosser-Saal-rund-eckig-scaled.jpg')">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_4_4 et-last-child">
+      <div class="et_pb_module et_pb_text et_pb_text_align_center q45-eyebrow"><div class="et_pb_text_inner"><p><span>Hochzeitslocation in <span class="q45-nur-breit">Berlin-</span>Charlottenburg</span></p></div></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h1 class="et_pb_module_header">Ihre Hochzeit im Glanz der Goldenen 20er</h1></div></div>
+      <div class="et_pb_module et_pb_text et_pb_text_align_center"><div class="et_pb_text_inner"><p>Feiern Sie unter funkelnden Kronleuchtern und 9,60 Meter hohen Decken. Der Große Saal mit Bühne und roten Samtvorhängen bietet Platz für bis zu 300 Gäste.</p></div></div>
+      <div class="et_pb_module et_pb_button_module_wrapper et_pb_text_align_center"><a class="et_pb_button q45-btn-signal" href="https://queens45.de/?page_id=183">Jetzt unverbindlich anfragen</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 2 · GROSSER SAAL
+     Divi: Sektion (regulär), Hintergrund weiß
+     Zeile: 2 Spalten (1_2 + 1_2)
+     Spalte 1: Bild · Spalte 2: Überschrift (H2) · Text · Text (Kennzahlen als Liste, Klasse q45-fakten)
+     ============================================================ -->
+<div class="et_pb_section et_section_regular" id="saal">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_1_2">
+      <div class="et_pb_module et_pb_image q45-rahmen q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/10/Tafeln-im-Saal-1024x768.jpeg" width="1024" height="768" loading="lazy" alt="Lange Festtafeln mit goldenen Platztellern im Großen Saal des Queens 45 BC, im Hintergrund die Bühne mit roten Vorhängen"></span></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_2 et-last-child">
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Ein Ballsaal für Ihren großen Auftritt</h2></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Riesige Kronleuchter erhellen den Saal, die Bühne mit schweren roten Vorhängen gibt Reden und Livemusik ihren Rahmen. Ob lange Festtafeln, runde Banketttische oder eine großzügige Tanzfläche: Die Raumgestaltung richtet sich nach Ihrem Ablauf.</p></div></div>
+      <div class="et_pb_module et_pb_text q45-fakten"><div class="et_pb_text_inner">
+        <dl>
+          <div><dt>Gäste beim Stehempfang</dt><dd>300</dd></div>
+          <div><dt>Gäste an eckigen Tischen</dt><dd>180</dd></div>
+          <div><dt>Gäste an runden Tischen</dt><dd>120</dd></div>
+          <div><dt>Deckenhöhe</dt><dd>9,60 m</dd></div>
+        </dl>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 3 · RÄUME FÜR EMPFANG UND AUSKLANG
+     Divi: Sektion (regulär), Hintergrund hell (#f7f1f0)
+     Zeile A: 1 Spalte (4_4) – Überschrift (H2) · Text
+     Zeile B (Klassen q45-raumreihe q45-drei): 3 Spalten (1_3 × 3), je Spalte: Bild · Überschrift (H3) · Text (Unterzeile) · Text
+     Zeile C: 1 Spalte (4_4) – Text-Modul mit Kapazitäts-Tabelle · Button
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-band-hell q45-raeume" id="raeume">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_4_4 et-last-child">
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Vom Empfang bis zum letzten Drink</h2></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Ergänzen Sie den Großen Saal um Räume mit eigenem Charakter. Alle drei lassen sich auch als Buffetbereich nutzen.</p></div></div>
+    </div>
+  </div>
+  <div class="et_pb_row q45-raumreihe q45-drei">
+    <div class="et_pb_column et_pb_column_1_3 q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Destille-Barbereich.jpg" width="1024" height="683" loading="lazy" alt="Holztresen der Destille im Queens 45 BC mit Barhockern und gerahmten historischen Bildern an den Wänden"></span></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Destille</h3></div></div>
+      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Der Empfang Ihrer Gäste</p></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Rustikales Ambiente am Tresen für bis zu 100 Gäste: ein eigener Programmpunkt vor dem Dinner.</p></div></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_3 q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Gruenersalon1-1024x683.jpg" width="1024" height="683" loading="lazy" alt="Grüner Salon des Queens 45 BC mit festlich gedeckten runden Tischen, grünen Polsterstühlen und Kronleuchtern vor hohen Fenstern"></span></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Grüner Salon</h3></div></div>
+      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Lounge im Tageslicht</p></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>Ein heller Rahmen zum Verweilen oder für zusätzliche Sitzplätze, mit bis zu 55 Gästen an der Tafel.</p></div></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_3 et-last-child q45-raum">
+      <div class="et_pb_module et_pb_image q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/12/Champagne-Bar-1024x683.jpg" width="1024" height="683" loading="lazy" alt="Champagner-Bar des Queens 45 BC mit Holztresen, beleuchteten Vitrinen, Kronleuchtern und Schachbrettboden"></span></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h3 class="et_pb_module_header">Champagner-Bar</h3></div></div>
+      <div class="et_pb_module et_pb_text q45-unterzeile"><div class="et_pb_text_inner"><p>Der Ausklang des Abends</p></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>140 m² direkt vor dem Großen Saal, für den Sektempfang oder die letzte Runde mit bis zu 100 Gästen.</p></div></div>
+    </div>
+  </div>
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_4_4 et-last-child">
+      <div class="et_pb_module et_pb_text q45-tabelle"><div class="et_pb_text_inner">
+        <!-- Aufklappbar: am Desktop offen, auf dem Handy (bis 640 px) per Skript zugeklappt. Ohne JavaScript bleibt sie überall offen. -->
+        <details class="q45-kap" open>
+        <summary>Kapazitäten für Ihre Hochzeit im Überblick</summary>
+        <table>
+          <caption>Kapazitäten für Ihre Hochzeit im Überblick</caption>
+          <thead><tr><th scope="col">Raum</th><th scope="col">Stehempfang</th><th scope="col">Steh-Sitz-Kombination</th><th scope="col">Bankett, eckige Tische</th><th scope="col">Bankett, runde Tische</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Großer Saal</th><td data-label="Stehempfang">300</td><td data-label="Steh-Sitz-Kombination">auf Anfrage</td><td data-label="Bankett, eckige Tische">180</td><td data-label="Bankett, runde Tische">120</td></tr>
+            <tr><th scope="row">Destille</th><td data-label="Stehempfang">100</td><td data-label="Steh-Sitz-Kombination">80</td><td data-label="Bankett, eckige Tische">55</td><td data-label="Bankett, runde Tische">nicht vorgesehen</td></tr>
+            <tr><th scope="row">Grüner Salon</th><td data-label="Stehempfang">70</td><td data-label="Steh-Sitz-Kombination">60</td><td data-label="Bankett, eckige Tische">55</td><td data-label="Bankett, runde Tische">48</td></tr>
+            <tr><th scope="row">Champagner-Bar</th><td data-label="Stehempfang">100</td><td data-label="Steh-Sitz-Kombination">80</td><td data-label="Bankett, eckige Tische">40</td><td data-label="Bankett, runde Tische">40</td></tr>
+          </tbody>
+        </table>
+        <p class="q45-hinweis">Alle Angaben in Personen; die Gästezahl hängt von der gewählten Bestuhlung ab. Champagner-Bar und Grüner Salon umfassen zusammen ca. 210 m². Die passende Raumaufteilung besprechen wir gern mit Ihnen.</p>
+        </details>
+        <script>(function(){var d=document.querySelector('.q45 .q45-kap');if(d&&window.matchMedia&&window.matchMedia('(max-width: 640px)').matches){d.removeAttribute('open');}})();</script>
+      </div></div>
+      <div class="et_pb_module et_pb_button_module_wrapper"><a class="et_pb_button" href="https://queens45.de/?page_id=183">Räume unverbindlich anfragen</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 4 · TECHNIK UND BÜHNE
+     Divi: Sektion (regulär), Hintergrund weiß
+     Zeile: 2 Spalten (1_2 + 1_2)
+     Zeile mit Klasse q45-bild-oben (auf dem Handy steht das Bild über dem Text)
+     Spalte 1 (Klasse q45-zweier): Überschrift (H2) · 4 × Blurb (ohne Icon, Titel H3, Klasse q45-kompakt) · Spalte 2: Bild
+     ============================================================ -->
+<div class="et_pb_section et_section_regular" id="technik">
+  <div class="et_pb_row q45-bild-oben">
+    <div class="et_pb_column et_pb_column_1_2 q45-zweier">
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Alles bereit für Reden, Livemusik und Tanz</h2></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Bühne</h3><div class="et_pb_blurb_description"><p>Fest installiert, vor schweren roten Vorhängen: der Rahmen für Ansprachen und Auftritte.</p></div></div></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Tontechnik</h3><div class="et_pb_blurb_description"><p>Vorhanden für Reden und Musik, damit alle Gäste die wichtigen Momente miterleben.</p></div></div></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Lichttechnik</h3><div class="et_pb_blurb_description"><p>Fest installiert, begleitet sie den Wechsel vom festlichen Dinner zur Tanzfläche.</p></div></div></div></div>
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top q45-kompakt"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Tanzfläche</h3><div class="et_pb_blurb_description"><p>Nach dem Bankett schafft das flexible Raumkonzept Platz für einen langen Abend.</p></div></div></div></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_2 et-last-child">
+      <div class="et_pb_module et_pb_image q45-rahmen q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/10/Runde-Tische-Palmen.jpeg" width="1024" height="768" loading="lazy" alt="Großer Saal des Queens 45 BC mit gedeckten runden Tischen, Palmen und farbig beleuchteter Bühne, vorne ein Mikrofon"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 5 · GESCHICHTE
+     Divi: Sektion (regulär), Hintergrund hell (#f7f1f0)
+     Zeile: 2 Spalten (1_2 + 1_2)
+     Spalte 1: Bild · Spalte 2: Text (Dachzeile) · Überschrift (H2) · Text
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-band-hell" id="geschichte">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_1_2">
+      <div class="et_pb_module et_pb_image q45-rahmen q45-quer"><span class="et_pb_image_wrap"><img src="https://queens45.de/wp-content/uploads/2026/10/Eingang-Bunt.jpeg" width="1182" height="665" loading="lazy" alt="Beleuchteter Eingang des Queens 45 BC mit rotem Teppich in Berlin-Charlottenburg"></span></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_2 et-last-child">
+      <div class="et_pb_module et_pb_text q45-eyebrow"><div class="et_pb_text_inner"><p>Seit Mai 2000</p></div></div>
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Charlottenburger Festsäle mit Geschichte</h2></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner"><p>In den Räumen der ehemaligen Charlottenburger Festsäle lebt der Glanz Berliner Ballhäuser wieder auf. Rokoko-Elemente treffen auf expressionistisches Dekor und die Nostalgie der 1920er Jahre.</p><p>Wir bewahren den besonderen Charakter der Räume und schaffen zugleich Platz für Ihre persönliche Hochzeit, vom ersten Empfang bis zum letzten Tanz.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 6 · HÄUFIGE FRAGEN
+     Divi: Sektion (regulär), Hintergrund weiß, Zeile max. 900 px
+     Zeile: 1 Spalte (4_4) – Überschrift (H2) · Text · Text (Fragen als <details>; im Builder alternativ 6 × Modul „Umschalten“)
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-faq" id="fragen">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_4_4 et-last-child">
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Häufige Fragen zur Hochzeit</h2></div></div>
+      <div class="et_pb_module et_pb_text"><div class="et_pb_text_inner">
+        <details><summary><h3>Wie viele Gäste passen in den Großen Saal?</h3></summary><p>Bis zu 300 Gäste beim Stehempfang. Für ein Bankett sind je nach Tischform bis zu 180 Gäste an eckigen oder 120 Gäste an runden Tischen möglich.</p></details>
+        <details><summary><h3>Können wir mehrere Räume nutzen?</h3></summary><p>Ja. Sie kombinieren die Räume passend zum Ablauf, etwa die Champagner-Bar für den Empfang und den Großen Saal für Dinner und Tanz.</p></details>
+        <details><summary><h3>Können wir den Empfang in einem eigenen Raum feiern?</h3></summary><p>Ja. Die 140 m² große Champagner-Bar liegt direkt vor dem Großen Saal und bietet Platz für bis zu 100 Gäste. Auch die Destille und der Grüne Salon eignen sich dafür.</p></details>
+        <details><summary><h3>Gibt es Technik für Musik und Reden?</h3></summary><p>Ja. Der Große Saal hat eine fest installierte Bühne sowie umfangreiche Ton- und Lichttechnik für Reden, Livemusik und Tanz.</p></details>
+        <details><summary><h3>Lässt sich der Große Saal individuell gestalten?</h3></summary><p>Ja. Von festlich gedeckten Tafeln bis zur großzügigen Tanzfläche stimmen Sie den Saal auf Ihre Feier ab.</p></details>
+        <details><summary><h3>Wo befindet sich das Queens 45 BC?</h3></summary><p>In der Königin-Elisabeth-Straße 45, 14059 Berlin-Charlottenburg, in den Räumen der ehemaligen Charlottenburger Festsäle.</p></details>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 7 · ANFRAGE (Call to Action)
+     Divi: Sektion (regulär), Hintergrundbild „Großer Saal Dinner“ + rote Überlagerung
+     Zeile: 1 Spalte (4_4), Spalte mit Doppelrahmen
+     Module: Überschrift (H2) · Text · Button
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-anfrage" id="anfrage" style="background-image:url('https://queens45.de/wp-content/uploads/2026/10/V-Grosser-Saal-Dinner-e1793115598554.jpg')">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_4_4 et-last-child">
+      <div class="et_pb_module et_pb_heading"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Ihre Traumhochzeit im Queens 45 BC</h2></div></div>
+      <div class="et_pb_module et_pb_text et_pb_text_align_center"><div class="et_pb_text_inner"><p>Teilen Sie uns Ihren Wunschtermin und die voraussichtliche Gästezahl mit. Wir beraten Sie persönlich und unverbindlich zu Ihrer Hochzeitsfeier.</p></div></div>
+      <div class="et_pb_module et_pb_button_module_wrapper et_pb_text_align_center"><a class="et_pb_button q45-btn-hell" href="https://queens45.de/?page_id=183">Wunschtermin anfragen</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEKTION 8 · KONTAKT
+     Divi: Sektion (regulär), Hintergrund weiß
+     Zeile: 3 Spalten (1_3 + 1_3 + 1_3), je Spalte ein Blurb (ohne Icon, Titel H3)
+     ============================================================ -->
+<div class="et_pb_section et_section_regular q45-kontakt q45-blurbs" id="kontakt">
+  <div class="et_pb_row">
+    <div class="et_pb_column et_pb_column_1_3">
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Telefon</h3><div class="et_pb_blurb_description"><p><a href="tel:+493039885040">030-39 88 50 40</a></p></div></div></div></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_3">
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">E-Mail</h3><div class="et_pb_blurb_description"><p><a href="mailto:info@queens45.de">info@queens45.de</a></p></div></div></div></div>
+    </div>
+    <div class="et_pb_column et_pb_column_1_3 et-last-child">
+      <div class="et_pb_module et_pb_blurb et_pb_blurb_position_top"><div class="et_pb_blurb_content"><div class="et_pb_blurb_container"><h3 class="et_pb_module_header">Adresse</h3><div class="et_pb_blurb_description"><p>Königin-Elisabeth-Straße 45<br>14059 Berlin-Charlottenburg</p></div></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
