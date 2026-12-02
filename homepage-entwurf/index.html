@@ -172,6 +172,8 @@ body { margin: 0; background: #ffffff; }
 /* Buttons in den schmalen Raumkarten: volle Kartenbreite, etwas kleiner, damit sie einzeilig bleiben */
 .q45 .q45-raumreihe .et_pb_button { display: block; text-align: center; font-size: 13px; letter-spacing: 0.02em; padding: 13px 12px; }
 .q45 .q45-raumreihe .et_pb_button:hover { padding: 13px 12px; }
+/* Unterzeile immer zwei Zeilen hoch, damit der Fließtext in nebeneinanderstehenden Karten auf gleicher Höhe beginnt (nur wenn Karten nebeneinander stehen) */
+@media (min-width: 641px) { .q45 .q45-raumreihe .q45-unterzeile p { min-height: calc(2em * 1.65); } }
 @media (max-width: 1159px) { .q45 .q45-raumreihe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .q45 .q45-raumreihe { grid-template-columns: 1fr; } }
 
