@@ -1,0 +1,362 @@
+{
+  "skills-lock.json": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6019502,
+    "ast_hash": "1cf01a5511cd7f5cbaceb5371f0ec913",
+    "semantic_hash": "1cf01a5511cd7f5cbaceb5371f0ec913"
+  },
+  ".claude/skills/bigquery-basics/SKILL.md": {
+    "mtime": 1798280883.2664077,
+    "seen": 1798281054.6019554,
+    "ast_hash": "bdff98d992406b64cbf5caaf9bb689cb",
+    "semantic_hash": "bdff98d992406b64cbf5caaf9bb689cb"
+  },
+  ".claude/skills/bigquery-basics/references/attribution.md": {
+    "mtime": 1798280883.2664897,
+    "seen": 1798281054.6019576,
+    "ast_hash": "09d65b7c0b1b25cf9d0897c520e21554",
+    "semantic_hash": "09d65b7c0b1b25cf9d0897c520e21554"
+  },
+  ".claude/skills/bigquery-basics/references/change-history.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.601959,
+    "ast_hash": "b8370844f773baca0cee81e93bb12601",
+    "semantic_hash": "b8370844f773baca0cee81e93bb12601"
+  },
+  ".claude/skills/bigquery-basics/references/cli-usage.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.60196,
+    "ast_hash": "89871ad02e0bb5c63b210900a088dc03",
+    "semantic_hash": "89871ad02e0bb5c63b210900a088dc03"
+  },
+  ".claude/skills/bigquery-basics/references/client-library-usage.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.601961,
+    "ast_hash": "e027c5e244f26112f54f3ec1a8d43dfc",
+    "semantic_hash": "e027c5e244f26112f54f3ec1a8d43dfc"
+  },
+  ".claude/skills/bigquery-basics/references/continuous-queries.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.601962,
+    "ast_hash": "22582b7310ecc42cedbb2bbe03e2d7a6",
+    "semantic_hash": "22582b7310ecc42cedbb2bbe03e2d7a6"
+  },
+  ".claude/skills/bigquery-basics/references/core-concepts.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.6019628,
+    "ast_hash": "d050ac69f09c8e3c71f78b2586255bed",
+    "semantic_hash": "d050ac69f09c8e3c71f78b2586255bed"
+  },
+  ".claude/skills/bigquery-basics/references/iac-usage.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.6019635,
+    "ast_hash": "5e1a98ee3ad34cdd50d434ad8e1572c3",
+    "semantic_hash": "5e1a98ee3ad34cdd50d434ad8e1572c3"
+  },
+  ".claude/skills/bigquery-basics/references/iam-security.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.6019645,
+    "ast_hash": "fc22a20ecac033105be411299ef56abf",
+    "semantic_hash": "fc22a20ecac033105be411299ef56abf"
+  },
+  ".claude/skills/bigquery-basics/references/mcp-usage.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.6019657,
+    "ast_hash": "83179a182ad80c9f7f448b8c2284ceff",
+    "semantic_hash": "83179a182ad80c9f7f448b8c2284ceff"
+  },
+  ".claude/skills/data-manager-api-audience-ingestion/SKILL.md": {
+    "mtime": 1798280883.2665238,
+    "seen": 1798281054.6019666,
+    "ast_hash": "9b9e40a6de16d821eea7adce37d00fbe",
+    "semantic_hash": "9b9e40a6de16d821eea7adce37d00fbe"
+  },
+  ".claude/skills/data-manager-api-audience-ingestion/references/create-audience.md": {
+    "mtime": 1798280883.266769,
+    "seen": 1798281054.6019673,
+    "ast_hash": "a146501a44c1bb359b5a9816bee3aafe",
+    "semantic_hash": "a146501a44c1bb359b5a9816bee3aafe"
+  },
+  ".claude/skills/data-manager-api-audience-ingestion/references/formatting.md": {
+    "mtime": 1798280883.266792,
+    "seen": 1798281054.601968,
+    "ast_hash": "77a65d5d449e0d1094aa70fcf3ed0a56",
+    "semantic_hash": "77a65d5d449e0d1094aa70fcf3ed0a56"
+  },
+  ".claude/skills/data-manager-api-event-ingestion/SKILL.md": {
+    "mtime": 1798280883.266792,
+    "seen": 1798281054.601969,
+    "ast_hash": "e7773c32c7682ed12ae1b640e850544d",
+    "semantic_hash": "e7773c32c7682ed12ae1b640e850544d"
+  },
+  ".claude/skills/data-manager-api-setup/SKILL.md": {
+    "mtime": 1798280883.266792,
+    "seen": 1798281054.6019697,
+    "ast_hash": "cb9556634c0537ff1f7e30fd823cd5ca",
+    "semantic_hash": "cb9556634c0537ff1f7e30fd823cd5ca"
+  },
+  ".claude/skills/data-manager-api-setup/references/dotnet.md": {
+    "mtime": 1798280883.2669356,
+    "seen": 1798281054.6019702,
+    "ast_hash": "39f3ccfc61719d245229adcffb77a07d",
+    "semantic_hash": "39f3ccfc61719d245229adcffb77a07d"
+  },
+  ".claude/skills/data-manager-api-setup/references/java.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.601971,
+    "ast_hash": "89dc4af78ad2fd22b071439a23d75c44",
+    "semantic_hash": "89dc4af78ad2fd22b071439a23d75c44"
+  },
+  ".claude/skills/data-manager-api-setup/references/node.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.6019719,
+    "ast_hash": "0d5d73c4aa6e2a9bd3805f229ccd597a",
+    "semantic_hash": "0d5d73c4aa6e2a9bd3805f229ccd597a"
+  },
+  ".claude/skills/data-manager-api-setup/references/partner-links.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.6019728,
+    "ast_hash": "6bf721ec67b8050b5411dfd5544a0384",
+    "semantic_hash": "6bf721ec67b8050b5411dfd5544a0384"
+  },
+  ".claude/skills/data-manager-api-setup/references/php.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.6019735,
+    "ast_hash": "75d0a02c9dfae7bda8d026841c27186c",
+    "semantic_hash": "75d0a02c9dfae7bda8d026841c27186c"
+  },
+  ".claude/skills/data-manager-api-setup/references/python.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.6019742,
+    "ast_hash": "567ca0f8a098078cdcffa157b6210fe5",
+    "semantic_hash": "567ca0f8a098078cdcffa157b6210fe5"
+  },
+  ".claude/skills/google-ads-api-account-diagnostics/SKILL.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.601975,
+    "ast_hash": "972f50c78e26d83fe33fdb15396d0578",
+    "semantic_hash": "972f50c78e26d83fe33fdb15396d0578"
+  },
+  ".claude/skills/google-ads-api-mcp-setup/SKILL.md": {
+    "mtime": 1798280883.2669497,
+    "seen": 1798281054.601976,
+    "ast_hash": "8083c4a32e74b11674f8298b73da12f2",
+    "semantic_hash": "8083c4a32e74b11674f8298b73da12f2"
+  },
+  ".claude/skills/google-ads-api-mcp-setup/references/tools.md": {
+    "mtime": 1798280883.2671945,
+    "seen": 1798281054.6019766,
+    "ast_hash": "eb9fe3ea672adbc02cc8a7a50bfab380",
+    "semantic_hash": "eb9fe3ea672adbc02cc8a7a50bfab380"
+  },
+  ".claude/skills/google-ads-api-quickstart/SKILL.md": {
+    "mtime": 1798280883.2671945,
+    "seen": 1798281054.6019773,
+    "ast_hash": "ff326d2f638ca65a426b70208ad56191",
+    "semantic_hash": "ff326d2f638ca65a426b70208ad56191"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/dotnet.md": {
+    "mtime": 1798280883.2673514,
+    "seen": 1798281054.6019783,
+    "ast_hash": "0dc05c9af6c983ca4418aafeb5e8659b",
+    "semantic_hash": "0dc05c9af6c983ca4418aafeb5e8659b"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/java.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.601979,
+    "ast_hash": "e3f5a0e849321d5c97005f281b2b1a91",
+    "semantic_hash": "e3f5a0e849321d5c97005f281b2b1a91"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/perl.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019797,
+    "ast_hash": "7053f099bd2e7fe95f3bb6fc4cc9c586",
+    "semantic_hash": "7053f099bd2e7fe95f3bb6fc4cc9c586"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/php.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019804,
+    "ast_hash": "79883df178d8bd4bfee0552e4b1cdfa4",
+    "semantic_hash": "79883df178d8bd4bfee0552e4b1cdfa4"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/python.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019812,
+    "ast_hash": "e4d6137bd944b680f6ed351b370f9b67",
+    "semantic_hash": "e4d6137bd944b680f6ed351b370f9b67"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/rest.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019819,
+    "ast_hash": "77cfa892598786abdf3e6d81a5ca553d",
+    "semantic_hash": "77cfa892598786abdf3e6d81a5ca553d"
+  },
+  ".claude/skills/google-ads-api-quickstart/references/ruby.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019828,
+    "ast_hash": "59ddedb591a911c8d06a963ca9ef9bc9",
+    "semantic_hash": "59ddedb591a911c8d06a963ca9ef9bc9"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/SKILL.md": {
+    "mtime": 1798280883.2673826,
+    "seen": 1798281054.6019835,
+    "ast_hash": "6ed9e2c711cca4efd7e92901b5fa2d41",
+    "semantic_hash": "6ed9e2c711cca4efd7e92901b5fa2d41"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/dotnet.md": {
+    "mtime": 1798280883.2676497,
+    "seen": 1798281054.6019843,
+    "ast_hash": "44cc4747f27709e52a23e8c264e36d63",
+    "semantic_hash": "44cc4747f27709e52a23e8c264e36d63"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/go.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.601985,
+    "ast_hash": "14751f5e89ca070c2f67fc9ac2fde0f7",
+    "semantic_hash": "14751f5e89ca070c2f67fc9ac2fde0f7"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/java.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019857,
+    "ast_hash": "1b05d57e977d5e14743eb64e9b3a674f",
+    "semantic_hash": "1b05d57e977d5e14743eb64e9b3a674f"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/nodejs.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019864,
+    "ast_hash": "ffe689c65344d94af54b92b794cd37ae",
+    "semantic_hash": "ffe689c65344d94af54b92b794cd37ae"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/php.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019871,
+    "ast_hash": "6b300a8070c8841e96a7d4bca4ed562e",
+    "semantic_hash": "6b300a8070c8841e96a7d4bca4ed562e"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/python.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019878,
+    "ast_hash": "324a45a8bcf9f82b7081f5c0039c6e81",
+    "semantic_hash": "324a45a8bcf9f82b7081f5c0039c6e81"
+  },
+  ".claude/skills/google-analytics-admin-api-basics/references/ruby.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019886,
+    "ast_hash": "183c230f1c21a713ca8a78b104a18c93",
+    "semantic_hash": "183c230f1c21a713ca8a78b104a18c93"
+  },
+  ".claude/skills/google-analytics-data-api-basics/SKILL.md": {
+    "mtime": 1798280883.2676826,
+    "seen": 1798281054.6019893,
+    "ast_hash": "5236986c96d9ac2c49f6d0438ac0358a",
+    "semantic_hash": "5236986c96d9ac2c49f6d0438ac0358a"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/dotnet.md": {
+    "mtime": 1798280883.26785,
+    "seen": 1798281054.6019902,
+    "ast_hash": "cd8ac5aa7477d8e565bf3523c89c5f1f",
+    "semantic_hash": "cd8ac5aa7477d8e565bf3523c89c5f1f"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/go.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.6019924,
+    "ast_hash": "689e67105b9f6e30a1e3a7be82aecfad",
+    "semantic_hash": "689e67105b9f6e30a1e3a7be82aecfad"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/java.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.6019933,
+    "ast_hash": "10c91d8da02c0d4a496ec91be16e8100",
+    "semantic_hash": "10c91d8da02c0d4a496ec91be16e8100"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/nodejs.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.601994,
+    "ast_hash": "126d5f352cfd6e50b40c68c105109c94",
+    "semantic_hash": "126d5f352cfd6e50b40c68c105109c94"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/php.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.601995,
+    "ast_hash": "56ba1f2896e0a2148d78d88f709be391",
+    "semantic_hash": "56ba1f2896e0a2148d78d88f709be391"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/python.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.6019957,
+    "ast_hash": "3116abdf2294f05d2ed47dd06338a4c0",
+    "semantic_hash": "3116abdf2294f05d2ed47dd06338a4c0"
+  },
+  ".claude/skills/google-analytics-data-api-basics/references/ruby.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.6019967,
+    "ast_hash": "81f9337d12eb9f10d377b5f42cc8be4b",
+    "semantic_hash": "81f9337d12eb9f10d377b5f42cc8be4b"
+  },
+  "homepage-entwurf/LIESMICH.md": {
+    "mtime": 1798280883.2678604,
+    "seen": 1798281054.6019974,
+    "ast_hash": "0ed5412a978233852d5c4f1dc5fe1db9",
+    "semantic_hash": "0ed5412a978233852d5c4f1dc5fe1db9"
+  },
+  "homepage-entwurf/divi-code-modul.html": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.601998,
+    "ast_hash": "7ad5479959a64f06fc5325ab2dc87b51",
+    "semantic_hash": "7ad5479959a64f06fc5325ab2dc87b51"
+  },
+  "homepage-entwurf/index.html": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6019988,
+    "ast_hash": "f0ad8477c56756ff99d50d858b3a12f3",
+    "semantic_hash": "f0ad8477c56756ff99d50d858b3a12f3"
+  },
+  "seo/queens45-seo-audit-2026-11-16.md": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6019995,
+    "ast_hash": "eb0797201eacce5700e4e04f0638ce6e",
+    "semantic_hash": "eb0797201eacce5700e4e04f0638ce6e"
+  },
+  "homepage-entwurf/bilder/champagner-bar.webp": {
+    "mtime": 1798280883.2679632,
+    "seen": 1798281054.6020007,
+    "ast_hash": "a06617e9d121eb46d58ca270ae54d900",
+    "semantic_hash": "a06617e9d121eb46d58ca270ae54d900"
+  },
+  "homepage-entwurf/bilder/eingang.webp": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6020014,
+    "ast_hash": "9e62c7610ef77ec9d450bf59c43d342f",
+    "semantic_hash": "9e62c7610ef77ec9d450bf59c43d342f"
+  },
+  "homepage-entwurf/bilder/golden-set.webp": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6020024,
+    "ast_hash": "2601431b979a21ff877210edf9bd510a",
+    "semantic_hash": "2601431b979a21ff877210edf9bd510a"
+  },
+  "homepage-entwurf/bilder/grosser-saal-ballsaal.webp": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6020036,
+    "ast_hash": "6243ff737dcaf7fbc775e7a5d0f56a1e",
+    "semantic_hash": "6243ff737dcaf7fbc775e7a5d0f56a1e"
+  },
+  "homepage-entwurf/bilder/grosser-saal-bankett.webp": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6020043,
+    "ast_hash": "41cb3f90f0196471a286237641af81f2",
+    "semantic_hash": "41cb3f90f0196471a286237641af81f2"
+  },
+  "homepage-entwurf/bilder/grosser-saal-dinner.webp": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.602005,
+    "ast_hash": "6546e12661b8ab4eb397181930ca0b03",
+    "semantic_hash": "6546e12661b8ab4eb397181930ca0b03"
+  },
+  "homepage-entwurf/bilder/queens-logo.png": {
+    "mtime": 1798280883.2681081,
+    "seen": 1798281054.6020057,
+    "ast_hash": "e903a9fb41044187301b9343d8092e84",
+    "semantic_hash": "e903a9fb41044187301b9343d8092e84"
+  }
+}
